@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAMSTACK — The Unified Cloud Ecosystem</title>
+  
+  <!-- Google Fonts: Space Grotesk, Inter, Outfit, Manrope, JetBrains Mono, Sora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#060A16',
+            darkblue: '#0B1224',
+            secnavy: '#111C33',
+            cyan: '#45E6FF',
+            neonblue: '#477BFF',
+            royalpurple: '#9B72FF',
+            iceblue: '#B8F5FF',
+            emerald: '#43E6B1',
+            mainwhite: '#F5F8FF',
+            secgrey: '#A0AEC7'
+          },
+          fontFamily: {
+            brand: ['"Space Grotesk"', 'sans-serif'],
+            hero: ['"Sora"', 'sans-serif'],
+            heading: ['"Outfit"', 'sans-serif'],
+            body: ['"Manrope"', 'sans-serif'],
+            ui: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-midnight: #060A16;
+      --bg-darkblue: #0B1224;
+      --bg-secnavy: #111C33;
+      --accent-cyan: #45E6FF;
+      --accent-blue: #477BFF;
+      --accent-purple: #9B72FF;
+      --accent-emerald: #43E6B1;
+      --text-main: #F5F8FF;
+      --text-sec: #A0AEC7;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(69, 230, 255, 0.25) #0B1224;
+    }
+
+    body {
+      background-color: var(--bg-midnight);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    /* Mouse-following Ambient Radial Glow */
+    .ambient-cursor-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(650px circle at var(--mouse-x) var(--mouse-y), rgba(69, 230, 255, 0.07), rgba(155, 114, 255, 0.03) 40%, transparent 75%);
+    }
+
+    /* Glassmorphism & 3D Surfaces */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(17, 28, 51, 0.72), rgba(11, 18, 36, 0.85));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(184, 245, 255, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-3d {
+      background: linear-gradient(155deg, rgba(17, 28, 51, 0.78), rgba(6, 10, 22, 0.92));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(69, 230, 255, 0.16);
+      box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.65);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+
+    .glass-card-3d:hover {
+      border-color: rgba(69, 230, 255, 0.48);
+      box-shadow: 0 24px 48px -12px rgba(69, 230, 255, 0.18), 0 0 24px rgba(71, 123, 255, 0.15);
+    }
+
+    .neon-border-gradient {
+      position: relative;
+      border-radius: 1rem;
+    }
+    .neon-border-gradient::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(69, 230, 255, 0.55), rgba(155, 114, 255, 0.35), rgba(67, 230, 177, 0.4));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* 3D Hero Cloud Orb & Rings */
+    .hero-3d-stage {
+      perspective: 1100px;
+      transform-style: preserve-3d;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px solid rgba(69, 230, 255, 0.25);
+      transform-style: preserve-3d;
+      animation: orbitSpin 18s linear infinite;
+    }
+
+    .orbit-ring-2 {
+      border-color: rgba(155, 114, 255, 0.3);
+      animation: orbitSpinReverse 24s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotateX(68deg) rotateY(12deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateY(12deg) rotateZ(360deg); }
+    }
+
+    @keyframes orbitSpinReverse {
+      0% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(360deg); }
+      100% { transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateZ(20px); }
+      50% { transform: translateY(-12px) translateZ(35px); }
+    }
+
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px) translateZ(15px); }
+      50% { transform: translateY(10px) translateZ(30px); }
+    }
+
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 45px rgba(69, 230, 255, 0.45), inset 0 0 28px rgba(155, 114, 255, 0.6); }
+      50% { transform: scale(1.05); box-shadow: 0 0 70px rgba(69, 230, 255, 0.7), inset 0 0 36px rgba(67, 230, 177, 0.7); }
+    }
+
+    .animate-float-1 { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-2 { animation: floatDelayed 6.8s ease-in-out infinite; }
+    .animate-core { animation: pulseCore 4.5s ease-in-out infinite; }
+
+    /* Respect Reduced Motion */
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    /* Grid Pattern Background */
+    .cyber-grid-bg {
+      background-image: 
+        linear-gradient(to right, rgba(69, 230, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(69, 230, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .btn-primary-cyber {
+      background: linear-gradient(135deg, #45E6FF 0%, #477BFF 55%, #9B72FF 100%);
+      color: #060A16;
+      font-weight: 700;
+      box-shadow: 0 8px 25px rgba(69, 230, 255, 0.3);
+      transition: all 0.22s ease;
+    }
+    .btn-primary-cyber:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(69, 230, 255, 0.48);
+      filter: brightness(1.07);
+    }
+
+    .btn-glass-cyber {
+      background: rgba(17, 28, 51, 0.65);
+      border: 1px solid rgba(69, 230, 255, 0.3);
+      color: #F5F8FF;
+      transition: all 0.22s ease;
+    }
+    .btn-glass-cyber:hover {
+      background: rgba(69, 230, 255, 0.12);
+      border-color: #45E6FF;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-midnight text-mainwhite selection:bg-cyan selection:text-midnight">
+
+  <!-- Mouse Ambient Light Layer -->
+  <div class="ambient-cursor-glow" id="ambientGlow"></div>
+
+  <!-- Particle Background Canvas -->
+  <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+  <!-- Persistent Top Demo Environment Banner -->
+  <div class="sticky top-0 z-50 w-full bg-gradient-to-r from-darkblue via-secnavy to-darkblue border-b border-cyan/30 px-3 py-1.5 text-center backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan/15 text-cyan border border-cyan/40 font-semibold">
+        <span class="w-2 h-2 rounded-full bg-cyan animate-ping"></span>
+        DEMO ENVIRONMENT — SAMPLE DATA
+      </span>
+      <span class="text-secgrey hidden sm:inline">Interactive UI Simulation • Frontend Ready for AWS Cognito, S3 &amp; DynamoDB Integration</span>
+      <button onclick="app.quickDemoEnter()" id="bannerQuickLaunch" class="ml-1 underline text-emerald hover:text-cyan transition cursor-pointer font-semibold">
+        Launch Live Dashboard →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC LANDING PAGE                                           -->
+  <!-- ===================================================================== -->
+  <div id="landingView" class="relative z-10">
+    
+    <!-- Navigation Bar -->
+    <header class="sticky top-8 z-40 mx-auto max-w-7xl px-4 sm:px-6 pt-3">
+      <nav class="glass-panel rounded-2xl px-4 sm:px-6 py-3.5 flex items-center justify-between">
+        <!-- Geometric S-Shaped SVG Brand Identity -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan/20 via-neonblue/20 to-royalpurple/25 border border-cyan/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+            <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="samLogoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#45E6FF"/>
+                  <stop offset="50%" stop-color="#477BFF"/>
+                  <stop offset="100%" stop-color="#9B72FF"/>
+                </linearGradient>
+              </defs>
+              <!-- Isometric Hexagonal S-Stack -->
+              <path d="M20 3L34 11V17L20 9L11 14.2L29 24.5V31L20 37L6 29V23L20 31L29 25.8L11 15.5V9L20 3Z" fill="url(#samLogoGrad)"/>
+              <path d="M20 14L27 18L20 22L13 18L20 14Z" fill="#43E6B1" fill-opacity="0.9"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-brand font-bold text-xl tracking-wider text-mainwhite block leading-none">SAMSTACK</span>
+            <span class="font-mono text-[10px] text-cyan tracking-widest uppercase">Unified Cloud</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-secgrey">
+          <a href="#hero" class="hover:text-cyan transition">Home</a>
+          <a href="#features" class="hover:text-cyan transition">Features</a>
+          <a href="#personal-cloud-info" class="hover:text-cyan transition">Personal Cloud</a>
+          <a href="#organizations-info" class="hover:text-cyan transition">Organizations</a>
+          <a href="#security-info" class="hover:text-cyan transition">Security</a>
+          <a href="#about-info" class="hover:text-cyan transition">About</a>
+          <a href="#contact-info" class="hover:text-cyan transition">Contact</a>
+        </div>
+
+        <!-- Auth Actions -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button onclick="app.showAuth('signin')" class="btn-glass-cyber px-4 py-2 rounded-xl text-sm font-semibold">Sign In</button>
+          <button onclick="app.showAuth('signup')" class="btn-primary-cyber px-4 py-2 rounded-xl text-sm">Get Started</button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="app.toggleLandingMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-secnavy/80 border border-cyan/25 text-cyan">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="landingMobileMenu" class="hidden lg:hidden glass-panel rounded-2xl mt-2 p-4 space-y-3">
+        <div class="grid grid-cols-2 gap-2 text-sm text-secgrey">
+          <a href="#hero" onclick="app.toggleLandingMobileMenu()" class="p-2 rounded-lg hover:bg-secnavy hover:text-cyan">Home</a>
+          <a href="#features" onclick="app.toggleLandingMobileMenu()" class="p-2 rounded-lg hover:bg-secnavy hover:text-cyan">Features</a>
+          <a href="#personal-cloud-info" onclick="app.toggleLandingMobileMenu()" class="p-2 rounded-lg hover:bg-secnavy hover:text-cyan">Personal Cloud</a>
+          <a href="#organizations-info" onclick="app.toggleLandingMobileMenu()" class="p-2 rounded-lg hover:bg-secnavy hover:text-cyan">Organizations</a>
+          <a href="#security-info" onclick="app.toggleLandingMobileMenu()" class="p-2 rounded-lg hover:bg-secnavy hover:text-cyan">Security</a>
+          <a href="#contact-info" onclick="app.toggleLandingMobileMenu()" class="p-2 rounded-lg hover:bg-secnavy hover:text-cyan">Contact</a>
+        </div>
+        <div class="flex gap-2 pt-2 border-t border-white/10">
+          <button onclick="app.showAuth('signin')" class="w-1/2 btn-glass-cyber py-2.5 rounded-xl text-sm font-semibold">Sign In</button>
+          <button onclick="app.showAuth('signup')" class="w-1/2 btn-primary-cyber py-2.5 rounded-xl text-sm">Get Started</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative pt-14 pb-24 px-4 sm:px-6 max-w-7xl mx-auto cyber-grid-bg">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secnavy/90 border border-cyan/30 text-xs font-mono text-iceblue">
+            <span class="w-2 h-2 rounded-full bg-emerald"></span>
+            <span>SAMSTACK • Secure Access &amp; Management of Storage, Tech, Apps, Cloud &amp; Knowledge</span>
+          </div>
+
+          <h1 class="font-hero text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            Your Digital World. <br/>
+            <span class="bg-gradient-to-r from-cyan via-neonblue to-royalpurple bg-clip-text text-transparent">
+              One Secure Cloud.
+            </span>
+          </h1>
+
+          <p class="font-body text-base sm:text-lg text-secgrey max-w-2xl leading-relaxed">
+            Store, organize, manage and collaborate with everything that matters — from private personal files to multi-department organizational knowledge — through one unified cloud ecosystem.
+          </p>
+
+          <p class="font-brand text-sm uppercase tracking-[0.2em] text-cyan/90 font-semibold">
+            One Secure Cloud. Every File. Every Team. Everywhere.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="app.quickDemoEnter()" class="btn-primary-cyber px-7 py-3.5 rounded-2xl text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+              <span>Explore SAMSTACK</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+            <button onclick="app.showAuth('signup')" class="btn-glass-cyber px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold cursor-pointer">
+              Get Started
+            </button>
+            <a href="#features" class="px-4 py-3 text-sm font-medium text-secgrey hover:text-cyan transition flex items-center gap-1.5">
+              <span>Discover Features</span>
+              <span>↓</span>
+            </a>
+          </div>
+
+          <!-- Quick Architecture Badges -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
+            <div>
+              <div class="font-mono text-xl sm:text-2xl font-bold text-cyan">100%</div>
+              <div class="text-xs text-secgrey">Isolated Personal Vault</div>
+            </div>
+            <div>
+              <div class="font-mono text-xl sm:text-2xl font-bold text-royalpurple">RBAC</div>
+              <div class="text-xs text-secgrey">7 Granular Org Roles</div>
+            </div>
+            <div>
+              <div class="font-mono text-xl sm:text-2xl font-bold text-emerald">AWS-Ready</div>
+              <div class="text-xs text-secgrey">Modular Cloud API Layer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 3D Animated Cloud Node & Floating Cards -->
+        <div class="lg:col-span-5 relative flex items-center justify-center min-h-[410px] hero-3d-stage">
+          <!-- Ambient Back Glow -->
+          <div class="absolute w-72 h-72 rounded-full bg-gradient-to-tr from-cyan/25 via-neonblue/20 to-royalpurple/30 blur-3xl"></div>
+
+          <!-- 3D Orbiting Rings -->
+          <div class="orbit-ring w-80 h-80 sm:w-96 sm:h-96"></div>
+          <div class="orbit-ring orbit-ring-2 w-64 h-64 sm:w-80 sm:h-80"></div>
+
+          <!-- Central Glowing 3D Cloud Core -->
+          <div class="relative z-10 w-40 h-40 sm:w-48 sm:h-48 rounded-full bg-gradient-to-br from-secnavy via-darkblue to-midnight border border-cyan/50 flex flex-col items-center justify-center animate-core">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <path d="M19 46H46C51.5228 46 56 41.5228 56 36C56 30.8224 52.065 26.5649 47.0229 26.0518C45.3264 19.1243 39.0757 14 31.6 14C22.8739 14 15.8 21.0739 15.8 29.8C15.8 30.181 15.8135 30.5589 15.84 30.9333C11.9693 32.1645 9.2 35.7647 9.2 40C9.2 43.3137 11.8863 46 15.2 46H19Z" stroke="#45E6FF" stroke-width="2.5" fill="rgba(69,230,255,0.12)"/>
+              <circle cx="32" cy="31" r="4" fill="#43E6B1"/>
+              <path d="M24 36L32 31L40 36" stroke="#9B72FF" stroke-width="2"/>
+            </svg>
+            <span class="font-mono text-[11px] text-cyan mt-1 tracking-widest">CORE NODE v3</span>
+            <span class="font-mono text-[10px] text-emerald">ENCRYPTED SYNC</span>
+          </div>
+
+          <!-- Floating Card 1: Personal Vault -->
+          <div class="animate-float-1 absolute top-3 left-0 sm:left-2 glass-panel rounded-2xl p-3.5 border border-cyan/35 max-w-[200px] z-20">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-cyan/20 text-cyan flex items-center justify-center font-bold text-xs">🔒</div>
+              <div>
+                <div class="text-xs font-semibold text-mainwhite">Personal Cloud</div>
+                <div class="font-mono text-[10px] text-emerald">Private • Isolated</div>
+              </div>
+            </div>
+            <div class="mt-2.5 bg-midnight/80 rounded-lg p-2 font-mono text-[10px] text-secgrey">
+              Project_Specs.pdf <span class="text-cyan float-right">4.2 MB</span>
+            </div>
+          </div>
+
+          <!-- Floating Card 2: Classroom & Org -->
+          <div class="animate-float-2 absolute bottom-4 right-0 sm:right-2 glass-panel rounded-2xl p-3.5 border border-royalpurple/40 max-w-[215px] z-20">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-royalpurple/25 text-royalpurple flex items-center justify-center font-bold text-xs">🏛️</div>
+              <div>
+                <div class="text-xs font-semibold text-mainwhite">VIIT BCA Classroom</div>
+                <div class="font-mono text-[10px] text-iceblue">Assignment Graded: 96%</div>
+              </div>
+            </div>
+            <div class="mt-2 h-1.5 w-full bg-midnight rounded-full overflow-hidden">
+              <div class="h-full w-4/5 bg-gradient-to-r from-cyan to-royalpurple"></div>
+            </div>
+          </div>
+
+          <!-- Floating Node Badge -->
+          <div class="hidden sm:flex absolute top-10 right-4 glass-panel px-3 py-1.5 rounded-full items-center gap-2 border border-emerald/40 z-20">
+            <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+            <span class="font-mono text-[10px] text-mainwhite">Zero-Cross-Leakage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST & CAPABILITY GRID -->
+    <section class="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8">
+        <div class="text-center mb-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan">Unified Platform Capabilities</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold mt-1">Engineered for Individuals &amp; Institutions</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 text-center hover:border-cyan/40 transition">
+            <div class="text-2xl mb-2">☁️</div>
+            <div class="text-xs font-semibold text-mainwhite">Personal Cloud Storage</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 text-center hover:border-cyan/40 transition">
+            <div class="text-2xl mb-2">🏢</div>
+            <div class="text-xs font-semibold text-mainwhite">Organization Workspaces</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 text-center hover:border-cyan/40 transition">
+            <div class="text-2xl mb-2">🗂️</div>
+            <div class="text-xs font-semibold text-mainwhite">Smart File Management</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 text-center hover:border-cyan/40 transition">
+            <div class="text-2xl mb-2">🎓</div>
+            <div class="text-xs font-semibold text-mainwhite">Assignment Management</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 text-center hover:border-cyan/40 transition">
+            <div class="text-2xl mb-2">🛡️</div>
+            <div class="text-xs font-semibold text-mainwhite">Secure Access Control</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 text-center hover:border-cyan/40 transition">
+            <div class="text-2xl mb-2">📱</div>
+            <div class="text-xs font-semibold text-mainwhite">Cross-Device Experience</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D FEATURE CARDS SECTION -->
+    <section id="features" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan">Core Architecture</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-2">Next-Generation Cloud Modules</h2>
+        </div>
+        <p class="text-secgrey text-sm max-w-md">
+          Every module is crafted with strict isolation boundaries, instant search, and adaptive role-based workspaces.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card-3d tilt-card rounded-3xl p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-cyan/15 border border-cyan/35 flex items-center justify-center text-cyan text-xl">🔐</div>
+          <h3 class="font-heading text-xl font-bold">Isolated Personal Cloud</h3>
+          <p class="text-sm text-secgrey leading-relaxed">
+            Your private photos, videos, MP3 music library, and personal documents stay completely separated from any college, hospital, or corporate workspace you join.
+          </p>
+          <div class="pt-2 flex items-center gap-2 font-mono text-xs text-cyan">
+            <span>Grid &amp; List Views</span> • <span>Built-in Media Players</span>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card-3d tilt-card rounded-3xl p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-neonblue/15 border border-neonblue/35 flex items-center justify-center text-neonblue text-xl">🏛️</div>
+          <h3 class="font-heading text-xl font-bold">Multi-Organization Hierarchy</h3>
+          <p class="text-sm text-secgrey leading-relaxed">
+            Create dedicated tenants for schools, colleges, businesses, or hospitals with departmental isolation and 7 granular permission roles.
+          </p>
+          <div class="pt-2 flex items-center gap-2 font-mono text-xs text-neonblue">
+            <span>Tenant Isolation</span> • <span>Role-Based Access</span>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card-3d tilt-card rounded-3xl p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-royalpurple/15 border border-royalpurple/35 flex items-center justify-center text-royalpurple text-xl">📚</div>
+          <h3 class="font-heading text-xl font-bold">Academic Classroom Engine</h3>
+          <p class="text-sm text-secgrey leading-relaxed">
+            Structured hierarchy (e.g., VIIT College → BCA Dept → First Year) enabling teachers to distribute study materials and students to collaborate cleanly.
+          </p>
+          <div class="pt-2 flex items-center gap-2 font-mono text-xs text-royalpurple">
+            <span>Notes &amp; Resources</span> • <span>Announcements</span>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card-3d tilt-card rounded-3xl p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald/15 border border-emerald/35 flex items-center justify-center text-emerald text-xl">📝</div>
+          <h3 class="font-heading text-xl font-bold">End-to-End Assignment Lifecycle</h3>
+          <p class="text-sm text-secgrey leading-relaxed">
+            Publish assignments with due dates, track submission states (Assigned, Submitted, Under Review, Reviewed), and deliver marks with personalized feedback.
+          </p>
+          <div class="pt-2 flex items-center gap-2 font-mono text-xs text-emerald">
+            <span>7 Lifecycle Statuses</span> • <span>Instant Grading</span>
+          </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card-3d tilt-card rounded-3xl p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-cyan/15 border border-cyan/35 flex items-center justify-center text-cyan text-xl">🔗</div>
+          <h3 class="font-heading text-xl font-bold">Zero-Trust Permission Sharing</h3>
+          <p class="text-sm text-secgrey leading-relaxed">
+            Files remain private by default. Grant Read-Only or Editor access to specific recipients with configurable expiration windows and instant revocation.
+          </p>
+          <div class="pt-2 flex items-center gap-2 font-mono text-xs text-cyan">
+            <span>No Default Public Leaks</span> • <span>Expiry Controls</span>
+          </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card-3d tilt-card rounded-3xl p-6 space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-royalpurple/15 border border-royalpurple/35 flex items-center justify-center text-royalpurple text-xl">📊</div>
+          <h3 class="font-heading text-xl font-bold">Real-Time Storage Telemetry</h3>
+          <p class="text-sm text-secgrey leading-relaxed">
+            Visual consumption breakdowns across file categories, upload/download velocity, and departmental storage allocations.
+          </p>
+          <div class="pt-2 flex items-center gap-2 font-mono text-xs text-royalpurple">
+            <span>Interactive Charts</span> • <span>AWS-Ready API</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW SAMSTACK WORKS (3 STEPS) -->
+    <section id="personal-cloud-info" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald">Seamless Onboarding</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-2">How SAMSTACK Works</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-3xl p-7 relative">
+          <div class="font-mono text-4xl font-bold text-cyan/25 mb-3">01</div>
+          <h3 class="font-heading text-xl font-bold mb-2">Create Your Identity</h3>
+          <p class="text-sm text-secgrey">Register your unified SAMSTACK account to automatically provision your private, isolated personal storage space.</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-7 relative">
+          <div class="font-mono text-4xl font-bold text-neonblue/25 mb-3">02</div>
+          <h3 class="font-heading text-xl font-bold mb-2">Connect Workspaces</h3>
+          <p class="text-sm text-secgrey">Access your personal vault or switch seamlessly into your college classrooms, hospital teams, or company departments.</p>
+        </div>
+        <div class="glass-panel rounded-3xl p-7 relative">
+          <div class="font-mono text-4xl font-bold text-royalpurple/25 mb-3">03</div>
+          <h3 class="font-heading text-xl font-bold mb-2">Store, Manage &amp; Collaborate</h3>
+          <p class="text-sm text-secgrey">Upload media, submit assignments, grade coursework, and share files with granular permission controls.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DASHBOARD PREVIEW SHOWCASE -->
+    <section id="organizations-info" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="neon-border-gradient glass-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-8">
+          <div>
+            <span class="font-mono text-xs text-cyan uppercase tracking-widest">Live Interactive Preview</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold mt-1">Experience the Unified Workspace</h2>
+          </div>
+          <button onclick="app.quickDemoEnter()" class="btn-primary-cyber px-6 py-3 rounded-xl text-sm cursor-pointer">
+            Open Full Interactive Dashboard →
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-4 gap-4">
+          <div class="bg-darkblue/90 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-secgrey font-mono">PERSONAL VAULT</div>
+            <div class="text-2xl font-bold font-mono text-cyan mt-1">18.4 GB <span class="text-xs text-secgrey">/ 100 GB</span></div>
+            <div class="mt-3 h-2 bg-midnight rounded-full overflow-hidden">
+              <div class="h-full w-[18%] bg-cyan"></div>
+            </div>
+            <div class="mt-3 text-xs text-secgrey">Photos, Videos, MP3s &amp; Docs</div>
+          </div>
+          <div class="bg-darkblue/90 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-secgrey font-mono">ACTIVE WORKSPACE</div>
+            <div class="text-lg font-bold text-mainwhite mt-1">VIIT College</div>
+            <div class="text-xs text-royalpurple font-mono mt-1">BCA Dept • First Year</div>
+            <div class="mt-3 text-xs text-emerald">✓ Isolated from Personal Cloud</div>
+          </div>
+          <div class="bg-darkblue/90 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-secgrey font-mono">ASSIGNMENTS</div>
+            <div class="text-2xl font-bold font-mono text-emerald mt-1">4 Active</div>
+            <div class="mt-2 text-xs text-secgrey">2 Submitted • 1 Under Review</div>
+            <div class="mt-2 text-xs text-cyan">Teacher &amp; Student Modes Ready</div>
+          </div>
+          <div class="bg-darkblue/90 border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-secgrey font-mono">ARCHITECTURE</div>
+            <div class="text-lg font-bold text-mainwhite mt-1">AWS-Ready Layer</div>
+            <div class="mt-2 text-xs text-secgrey">Cognito • S3 • DynamoDB • KMS</div>
+            <div class="mt-2 text-xs text-amber-300 font-mono">Demo Simulation Active</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST SECURITY & PRIVACY ARCHITECTURE SECTION -->
+    <section id="security-info" class="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald">Security by Design</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold">Transparent Cloud Security Principles</h2>
+          <p class="text-sm text-secgrey leading-relaxed">
+            SAMSTACK is engineered around strict data isolation and least-privilege access. Note: This browser preview runs in <strong>Demo Mode</strong> with local sample data; production deployment connects to AWS Cognito, private S3 buckets, and server-side IAM validation.
+          </p>
+          <div class="p-4 rounded-2xl bg-secnavy/70 border border-emerald/30 text-xs font-mono text-iceblue">
+            No fake certifications claimed. Every architectural control is built into our modular API abstraction layer.
+          </div>
+        </div>
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="font-heading font-bold text-cyan mb-1">1. Private Personal Storage</h4>
+            <p class="text-xs text-secgrey leading-relaxed">Dedicated personal file namespace completely inaccessible to organization administrators or teachers.</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="font-heading font-bold text-neonblue mb-1">2. Organization Isolation</h4>
+            <p class="text-xs text-secgrey leading-relaxed">Strict multi-tenant partitioning prevents cross-organization data access without explicit membership.</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="font-heading font-bold text-royalpurple mb-1">3. Controlled File Sharing</h4>
+            <p class="text-xs text-secgrey leading-relaxed">Private by default. Explicit Read-Only or Editor grants with time-bound expiration and instant revocation.</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-5">
+            <h4 class="font-heading font-bold text-emerald mb-1">4. Presigned &amp; Scanned Pipeline</h4>
+            <p class="text-xs text-secgrey leading-relaxed">Production blueprint utilizes short-lived S3 presigned URLs, server MIME verification, and malware scanning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & CONTACT SECTION -->
+    <section id="about-info" class="py-12 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div id="contact-info" class="glass-panel rounded-3xl p-6 sm:p-8 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="font-mono text-xs text-cyan uppercase tracking-widest">About SAMSTACK</span>
+          <h3 class="font-heading text-2xl font-bold mt-1">Secure Access &amp; Management of Storage, Technology, Applications, Cloud &amp; Knowledge</h3>
+          <p class="text-sm text-secgrey mt-3 leading-relaxed">
+            Built to eliminate fragmented tools across personal drives, academic portals, and enterprise file servers—unifying them in one cohesive, high-speed interface.
+          </p>
+        </div>
+        <form onsubmit="app.handleContactSubmit(event)" class="space-y-3 bg-darkblue/80 p-5 rounded-2xl border border-white/10">
+          <div class="text-sm font-semibold text-mainwhite">Enterprise &amp; Academic Inquiries</div>
+          <input type="text" required placeholder="Your Name or Institution" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+          <input type="email" required placeholder="Work or Academic Email" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+          <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-sm cursor-pointer">Request Architecture Brief</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 mt-12 py-12 px-4 sm:px-6 bg-darkblue/60">
+      <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-5 gap-8 text-sm">
+        <div class="col-span-2 space-y-3">
+          <div class="font-brand font-bold text-xl tracking-wider text-mainwhite">SAMSTACK</div>
+          <p class="text-xs text-secgrey max-w-sm leading-relaxed">
+            Secure Access &amp; Management of Storage, Technology, Applications, Cloud &amp; Knowledge. One Secure Cloud. Every File. Every Team. Everywhere.
+          </p>
+          <div class="font-mono text-[11px] text-cyan">DEMO ENVIRONMENT — SAMPLE DATA</div>
+        </div>
+        <div class="space-y-2">
+          <div class="font-semibold text-mainwhite">Platform</div>
+          <ul class="space-y-1.5 text-xs text-secgrey">
+            <li><a href="#features" class="hover:text-cyan">Personal Cloud</a></li>
+            <li><a href="#organizations-info" class="hover:text-cyan">Organizations</a></li>
+            <li><button onclick="app.quickDemoEnter('classrooms')" class="hover:text-cyan">Classrooms</button></li>
+            <li><button onclick="app.quickDemoEnter('assignments')" class="hover:text-cyan">Assignments</button></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-semibold text-mainwhite">Architecture</div>
+          <ul class="space-y-1.5 text-xs text-secgrey">
+            <li><a href="#security-info" class="hover:text-cyan">Security Principles</a></li>
+            <li><button onclick="app.quickDemoEnter('settings')" class="hover:text-cyan">AWS Blueprint</button></li>
+            <li><button onclick="app.quickDemoEnter('analytics')" class="hover:text-cyan">Storage Telemetry</button></li>
+          </ul>
+        </div>
+        <div class="space-y-2">
+          <div class="font-semibold text-mainwhite">Legal &amp; Access</div>
+          <ul class="space-y-1.5 text-xs text-secgrey">
+            <li><button onclick="app.showToast('Privacy Policy: Zero-tracking demo policy active.', 'info')" class="hover:text-cyan">Privacy Policy</button></li>
+            <li><button onclick="app.showToast('Terms of Service: Standard SaaS demo terms.', 'info')" class="hover:text-cyan">Terms of Service</button></li>
+            <li><button onclick="app.showAuth('signin')" class="hover:text-cyan">Demo Sign In</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center text-xs text-secgrey gap-2">
+        <span>© 2026 SAMSTACK Cloud Ecosystem. All rights reserved.</span>
+        <span class="font-mono">Built for Web, Mobile &amp; Enterprise Workspaces</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTHENTICATION INTERFACE (DEMO MODE)                          -->
+  <!-- ===================================================================== -->
+  <div id="authView" class="hidden relative z-20 min-h-screen flex items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-md glass-panel neon-border-gradient rounded-3xl p-6 sm:p-8 space-y-6 relative">
+      <!-- Top Back & Demo Badge -->
+      <div class="flex items-center justify-between">
+        <button onclick="app.showLanding()" class="text-xs text-secgrey hover:text-cyan flex items-center gap-1 cursor-pointer">
+          ← Back to Home
+        </button>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-mono text-[10px] font-semibold">
+          DEMO MODE
+        </span>
+      </div>
+
+      <!-- Logo Header -->
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-cyan/20 to-royalpurple/25 border border-cyan/40 flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+            <path d="M20 3L34 11V17L20 9L11 14.2L29 24.5V31L20 37L6 29V23L20 31L29 25.8L11 15.5V9L20 3Z" fill="#45E6FF"/>
+          </svg>
+        </div>
+        <h2 id="authTitle" class="font-heading text-2xl font-bold">Sign In to SAMSTACK</h2>
+        <p id="authSubtitle" class="text-xs text-secgrey">Simulated authentication — no real credentials stored</p>
+      </div>
+
+      <!-- Auth Sub-Forms Container -->
+      <div id="authFormContainer"></div>
+
+      <!-- Instant One-Click Demo Entry -->
+      <div class="pt-4 border-t border-white/10">
+        <button onclick="app.quickDemoEnter()" class="w-full py-3 rounded-xl bg-emerald/15 hover:bg-emerald/25 border border-emerald/40 text-emerald text-xs font-mono font-semibold transition cursor-pointer">
+          ⚡ Instant Demo Login as Sam (Owner / Student / Teacher Switchable)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: MAIN ENTERPRISE CLOUD DASHBOARD                               -->
+  <!-- ===================================================================== -->
+  <div id="dashboardView" class="hidden relative z-10 min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" onclick="app.toggleDashboardSidebar(false)" class="hidden fixed inset-0 bg-black/70 z-30 lg:hidden backdrop-blur-sm"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="dashboardSidebar" class="fixed lg:sticky top-8 left-0 z-40 h-[calc(100vh-2rem)] w-72 bg-darkblue/95 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 overflow-y-auto">
+      <div class="p-4 space-y-5">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-2.5 cursor-pointer" onclick="app.navigateDashboard('overview')">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan/25 to-royalpurple/25 border border-cyan/40 flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+                <path d="M20 3L34 11V17L20 9L11 14.2L29 24.5V31L20 37L6 29V23L20 31L29 25.8L11 15.5V9L20 3Z" fill="#45E6FF"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-brand font-bold text-base tracking-wider leading-none">SAMSTACK</div>
+              <div class="font-mono text-[9px] text-cyan">CLOUD OS v3.4</div>
+            </div>
+          </div>
+          <button onclick="app.toggleDashboardSidebar(false)" class="lg:hidden text-secgrey hover:text-white p-1">✕</button>
+        </div>
+
+        <!-- Active Role & Org Context Switcher -->
+        <div class="p-3 rounded-2xl bg-secnavy/80 border border-cyan/20 space-y-2">
+          <div class="flex items-center justify-between text-[10px] font-mono text-secgrey">
+            <span>ACTIVE ROLE (DEMO)</span>
+            <span class="text-emerald">RBAC</span>
+          </div>
+          <select id="globalRoleSelector" onchange="app.switchRole(this.value)" class="w-full bg-midnight border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-medium text-cyan focus:outline-none">
+            <option value="Platform Owner">Platform Owner</option>
+            <option value="Organization Admin">Organization Admin</option>
+            <option value="Teacher" selected>Teacher (VIIT BCA)</option>
+            <option value="Student">Student (VIIT BCA)</option>
+            <option value="Employee">Employee</option>
+            <option value="Team Manager">Team Manager</option>
+            <option value="Viewer">Viewer (Read-Only)</option>
+          </select>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="space-y-1 text-xs font-medium" id="sidebarNav">
+          <button data-tab="overview" onclick="app.navigateDashboard('overview')" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition">
+            <span>💠</span><span>Overview</span>
+          </button>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10px] uppercase tracking-wider text-secgrey">Personal Cloud (Isolated)</div>
+          <button data-tab="my-files" onclick="app.navigateDashboard('my-files', 'all')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>📁</span><span>My Files</span>
+          </button>
+          <button data-tab="photos" onclick="app.navigateDashboard('photos', 'photo')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🖼️</span><span>Photos</span>
+          </button>
+          <button data-tab="videos" onclick="app.navigateDashboard('videos', 'video')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🎬</span><span>Videos</span>
+          </button>
+          <button data-tab="music" onclick="app.navigateDashboard('music', 'audio')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🎵</span><span>Music (MP3)</span>
+          </button>
+          <button data-tab="documents" onclick="app.navigateDashboard('documents', 'document')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>📄</span><span>Documents</span>
+          </button>
+          <button data-tab="shared" onclick="app.navigateDashboard('shared')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🤝</span><span>Shared With Me</span>
+          </button>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10px] uppercase tracking-wider text-secgrey">Workspaces &amp; Academic</div>
+          <button data-tab="organizations" onclick="app.navigateDashboard('organizations')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🏛️</span><span>Organizations</span>
+          </button>
+          <button data-tab="classrooms" onclick="app.navigateDashboard('classrooms')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🎓</span><span>Classrooms</span>
+          </button>
+          <button data-tab="assignments" onclick="app.navigateDashboard('assignments')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition">
+            <span class="flex items-center gap-3"><span>📝</span><span>Assignments</span></span>
+            <span id="sidebarAssignBadge" class="px-1.5 py-0.5 rounded-md bg-royalpurple/30 text-iceblue font-mono text-[10px]">4</span>
+          </button>
+
+          <div class="pt-3 pb-1 px-3 font-mono text-[10px] uppercase tracking-wider text-secgrey">System &amp; Telemetry</div>
+          <button data-tab="notifications" onclick="app.navigateDashboard('notifications')" class="nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition">
+            <span class="flex items-center gap-3"><span>🔔</span><span>Notifications</span></span>
+            <span id="sidebarNotifBadge" class="px-1.5 py-0.5 rounded-md bg-cyan/20 text-cyan font-mono text-[10px]">3</span>
+          </button>
+          <button data-tab="activity" onclick="app.navigateDashboard('activity')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>⚡</span><span>Recent Activity</span>
+          </button>
+          <button data-tab="trash" onclick="app.navigateDashboard('trash')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>🗑️</span><span>Trash</span>
+          </button>
+          <button data-tab="analytics" onclick="app.navigateDashboard('analytics')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>📊</span><span>Storage Analytics</span>
+          </button>
+          <button data-tab="profile" onclick="app.navigateDashboard('profile')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>👤</span><span>My Profile</span>
+          </button>
+          <button data-tab="settings" onclick="app.navigateDashboard('settings')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>⚙️</span><span>Settings</span>
+          </button>
+          <button data-tab="help" onclick="app.navigateDashboard('help')" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-xl text-left transition">
+            <span>❓</span><span>Help &amp; Support</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Logout Footer -->
+      <div class="p-4 border-t border-white/10">
+        <button onclick="app.logout()" class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-semibold transition cursor-pointer">
+          <span>🚪</span><span>Exit to Landing Page</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <div class="flex-1 flex flex-col min-w-0">
+      
+      <!-- Top Dashboard Header Bar -->
+      <header class="sticky top-8 z-20 bg-midnight/85 backdrop-blur-xl border-b border-white/10 px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="app.toggleDashboardSidebar(true)" class="lg:hidden p-2 rounded-xl bg-secnavy border border-white/15 text-cyan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="relative hidden sm:block w-72 md:w-96">
+            <input type="text" id="globalSearchInput" onkeyup="app.handleGlobalSearch(this.value)" placeholder="Search personal files, classrooms, assignments..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-darkblue border border-white/15 text-xs text-mainwhite placeholder-secgrey focus:outline-none focus:border-cyan">
+            <span class="absolute left-3 top-2.5 text-secgrey text-xs">🔍</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button onclick="app.openUploadModal()" class="btn-primary-cyber px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 cursor-pointer">
+            <span>⬆️</span><span>Upload</span>
+          </button>
+          <button onclick="app.navigateDashboard('notifications')" class="relative p-2 rounded-xl bg-darkblue border border-white/15 hover:border-cyan/40 transition cursor-pointer">
+            <span>🔔</span>
+            <span id="headerNotifDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-cyan"></span>
+          </button>
+          <div onclick="app.navigateDashboard('profile')" class="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-xl bg-darkblue border border-white/15 hover:border-cyan/40 cursor-pointer">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan to-royalpurple text-midnight font-bold text-xs flex items-center justify-center">S</div>
+            <div class="hidden md:block text-left">
+              <div class="text-xs font-semibold leading-none" id="headerUserName">Sam</div>
+              <div class="font-mono text-[10px] text-cyan" id="headerUserRole">Teacher</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Module Container -->
+      <main id="dashboardMainContent" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Populated dynamically by JS -->
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODALS (UPLOAD, PREVIEW, SHARE, ASSIGNMENT, ORG, ETC.)    -->
+  <!-- ===================================================================== -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div id="modalContent" class="w-full max-w-2xl glass-panel neon-border-gradient rounded-3xl p-6 relative animate-fadeIn">
+      <!-- Dynamic Modal Body -->
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & MODULAR AWS-READY SERVICE LAYER                   -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * SAMSTACK API ABSTRACTION LAYER (AWS-READY ARCHITECTURE)
+     * Designed for seamless replacement with Amazon Cognito, API Gateway,
+     * AWS Lambda, Amazon S3 Presigned URLs, and DynamoDB.
+     */
+    const SamstackApiService = {
+      mode: 'DEMO_LOCAL_SIMULATION',
+      awsBlueprint: {
+        auth: 'Amazon Cognito User Pools + JWT',
+        api: 'Amazon API Gateway + AWS Lambda (Node.js/TypeScript)',
+        storage: 'Amazon S3 Private Buckets + Short-Lived Presigned URLs',
+        database: 'Amazon DynamoDB (Single-Table Tenant Isolation)',
+        security: 'AWS KMS Encryption, IAM Least-Privilege, GuardDuty/ClamAV Malware Scan'
+      },
+      async fetchFiles(category = 'all') {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve(true);
+          }, 80);
+        });
+      }
+    };
+
+    /**
+     * MAIN SAMSTACK SPA CONTROLLER
+     */
+    const app = {
+      state: {
+        currentView: 'landing', // landing | auth | dashboard
+        activeTab: 'overview',
+        fileCategoryFilter: 'all',
+        fileViewMode: 'grid', // grid | list
+        fileSearchQuery: '',
+        fileSortBy: 'date-desc',
+        currentFolderId: 'root',
+        selectedFileIds: [],
+        currentRole: 'Teacher',
+        activeOrgId: 'org-viit',
+        activeClassroomId: 'cls-bca-fy',
+        reducedMotion: false,
+        user: {
+          name: 'Sam',
+          fullName: 'Samrath Kulkarni',
+          email: 'sam.kulkarni@samstack.demo',
+          bio: 'Cloud Architect & First-Year Computer Applications Coordinator',
+          storageLimitGB: 100
+        },
+        // Isolated Personal Cloud Files
+        personalFiles: [
+          { id: 'f-101', name: 'Cloud_Architecture_Blueprint.pdf', type: 'document', ext: 'PDF', sizeMB: 4.8, folderId: 'root', date: '2026-12-05', sharedWith: ['prof.sharma@viit.demo (Read-only)'], contentSummary: 'Multi-region AWS S3 & DynamoDB partition key design specifications for isolated tenant storage.' },
+          { id: 'f-102', name: 'Nebula_3D_Render_4K.png', type: 'photo', ext: 'PNG', sizeMB: 8.4, folderId: 'root', date: '2026-12-04', sharedWith: [], gradient: 'from-cyan via-neonblue to-royalpurple', contentSummary: 'High-resolution 3D cybernetic cloud node concept render.' },
+          { id: 'f-103', name: 'Midnight_Synthwave_Focus.mp3', type: 'audio', ext: 'MP3', sizeMB: 6.2, folderId: 'root', date: '2026-12-03', duration: '03:42', freq: 220, sharedWith: [], contentSummary: 'Ambient focus audio track for deep coding sessions.' },
+          { id: 'f-104', name: 'Distributed_Systems_Lecture.mp4', type: 'video', ext: 'MP4', sizeMB: 42.5, folderId: 'root', date: '2026-12-02', duration: '12:18', sharedWith: ['bca-fy-group (Read-only)'], contentSummary: 'Video walkthrough of consensus algorithms and cloud replication.' },
+          { id: 'f-105', name: 'Q4_Personal_Budget_2026.xlsx', type: 'document', ext: 'XLSX', sizeMB: 1.3, folderId: 'root', date: '2026-12-01', sharedWith: [], contentSummary: 'Encrypted personal expense tracker and cloud subscription ledger.' },
+          { id: 'f-106', name: 'Aurora_Server_Rack_Concept.jpg', type: 'photo', ext: 'JPG', sizeMB: 5.9, folderId: 'root', date: '2026-11-29', gradient: 'from-emerald via-cyan to-neonblue', contentSummary: 'Data center optical fiber routing visualization.' },
+          { id: 'f-107', name: 'Quantum_Horizon_Ambient.mp3', type: 'audio', ext: 'MP3', sizeMB: 5.4, folderId: 'root', date: '2026-11-27', duration: '04:15', freq: 261.63, contentSummary: 'Electronic atmospheric soundtrack.' },
+          { id: 'f-108', name: 'Research_Backup_Archive.zip', type: 'document', ext: 'ZIP', sizeMB: 19.6, folderId: 'root', date: '2026-11-25', sharedWith: [], contentSummary: 'Compressed archive of academic papers and LaTeX templates.' }
+        ],
+        folders: [
+          { id: 'fld-1', name: 'Personal Tax & Legal', parentId: 'root', itemCount: 4 },
+          { id: 'fld-2', name: '3D Design Assets', parentId: 'root', itemCount: 12 }
+        ],
+        trashedFiles: [
+          { id: 'f-901', name: 'Old_Draft_Notes_v1.docx', type: 'document', ext: 'DOCX', sizeMB: 0.9, deletedDate: '2026-12-04' }
+        ],
+        sharedWithMe: [
+          { id: 'sh-1', name: 'VIIT_Academic_Calendar_2026.pdf', owner: 'Dr. Ananya Deshmukh (Org Admin)', permission: 'Read-only', expires: '2027-05-30', sizeMB: 2.1 },
+          { id: 'sh-2', name: 'Hackathon_Team_Pitch_Deck.pptx', owner: 'Rohan Mehta (Team Manager)', permission: 'Editor', expires: '2026-12-20', sizeMB: 11.4 }
+        ],
+        organizations: [
+          {
+            id: 'org-viit',
+            name: 'VIIT College',
+            type: 'College / University',
+            departments: ['BCA Department', 'Computer Engineering', 'AI & Data Science'],
+            membersCount: 420,
+            storageUsedGB: 312,
+            storageCapGB: 1000,
+            announcements: [
+              { id: 'ann-1', title: 'End-Semester Cloud Lab Practicals', author: 'Prof. Samrath Kulkarni', date: '2 hours ago', body: 'All BCA First Year students must submit Assignment #01 via SAMSTACK Classroom before Friday 11:59 PM.' },
+              { id: 'ann-2', title: 'Isolated Storage Policy Update', author: 'IT Governance Admin', date: '1 day ago', body: 'Reminders: Personal Cloud vaults remain strictly private and separate from institutional workspace quotas.' }
+            ]
+          },
+          {
+            id: 'org-medcore',
+            name: 'Apex Metro Hospital',
+            type: 'Hospital / Healthcare',
+            departments: ['Radiology Cloud', 'Diagnostics', 'Administration'],
+            membersCount: 185,
+            storageUsedGB: 640,
+            storageCapGB: 2000,
+            announcements: [
+              { id: 'ann-3', title: 'HIPAA-Aligned Access Audit', author: 'Compliance Officer', date: '3 days ago', body: 'Role-based permissions verified across all diagnostic imaging folders.' }
+            ]
+          }
+        ],
+        classrooms: [
+          {
+            id: 'cls-bca-fy',
+            orgName: 'VIIT College',
+            department: 'BCA Department',
+            year: 'First Year',
+            name: 'BCA FY Classroom — Cloud & Data Structures',
+            teacher: 'Prof. Samrath Kulkarni',
+            studentsCount: 64,
+            resources: [
+              { id: 'res-1', title: 'Unit 1: Cloud Computing Fundamentals.pdf', type: 'PDF', size: '3.4 MB', uploaded: '2026-11-28' },
+              { id: 'res-2', title: 'Unit 2: Data Structures & Trees Notes.pptx', type: 'PPTX', size: '7.1 MB', uploaded: '2026-12-01' },
+              { id: 'res-3', title: 'Lab Manual: Relational & NoSQL Models.pdf', type: 'PDF', size: '2.8 MB', uploaded: '2026-12-03' }
+            ]
+          }
+        ],
+        assignments: [
+          {
+            id: 'asg-1',
+            title: 'Assignment 01: Cloud Storage Architecture & S3 Security',
+            classroom: 'BCA FY Classroom',
+            dueDate: '2026-12-10',
+            maxMarks: 100,
+            instructions: 'Design an isolated multi-tenant storage architecture diagram and explain presigned URL expiration.',
+            status: 'Submitted',
+            studentSubmission: 'Sam_Cloud_Architecture_Report.pdf',
+            marks: null,
+            feedback: ''
+          },
+          {
+            id: 'asg-2',
+            title: 'Assignment 02: Binary Search Trees Implementation',
+            classroom: 'BCA FY Classroom',
+            dueDate: '2026-12-04',
+            maxMarks: 50,
+            instructions: 'Submit clean commented code with time-complexity analysis for insertion and traversal.',
+            status: 'Reviewed',
+            studentSubmission: 'BST_Traversal_Analysis.zip',
+            marks: 48,
+            feedback: 'Excellent asymptotic analysis and clean modular structure.'
+          },
+          {
+            id: 'asg-3',
+            title: 'Assignment 03: Database Normalization Case Study',
+            classroom: 'BCA FY Classroom',
+            dueDate: '2026-12-15',
+            maxMarks: 50,
+            instructions: 'Normalize the provided hospital patient records schema up to 3NF.',
+            status: 'Assigned',
+            studentSubmission: null,
+            marks: null,
+            feedback: ''
+          },
+          {
+            id: 'asg-4',
+            title: 'Assignment 04: Network Encryption Protocols Lab',
+            classroom: 'BCA FY Classroom',
+            dueDate: '2026-12-01',
+            maxMarks: 25,
+            instructions: 'Document TLS 1.3 handshake stages with packet flow annotations.',
+            status: 'Returned for Changes',
+            studentSubmission: 'TLS_Handshake_Draft.pdf',
+            marks: 18,
+            feedback: 'Please include session resumption diagram and resubmit.'
+          }
+        ],
+        notifications: [
+          { id: 'n-1', category: 'Assignments', title: 'New submission received in BCA FY Classroom', time: '12 mins ago', read: false },
+          { id: 'n-2', category: 'Personal Cloud', title: 'Cloud_Architecture_Blueprint.pdf synced to Personal Vault', time: '1 hour ago', read: false },
+          { id: 'n-3', category: 'Feedback', title: 'Teacher reviewed Assignment 02 (48/50)', time: '3 hours ago', read: false },
+          { id: 'n-4', category: 'Organizations', title: 'VIIT College posted a new academic announcement', time: 'Yesterday', read: true }
+        ],
+        activityLog: [
+          { action: 'Uploaded file to Personal Cloud', target: 'Cloud_Architecture_Blueprint.pdf', time: 'Today, 2:15 PM', scope: 'Personal Vault' },
+          { action: 'Graded Student Submission', target: 'Assignment 02 (48/50)', time: 'Today, 11:40 AM', scope: 'VIIT BCA Classroom' },
+          { action: 'Granted Read-Only Share', target: 'Distributed_Systems_Lecture.mp4', time: 'Yesterday, 6:05 PM', scope: 'Permission Engine' },
+          { action: 'Switched Workspace Context', target: 'VIIT College → BCA Department', time: 'Yesterday, 10:12 AM', scope: 'Organization' }
+        ],
+        audioPlayer: {
+          currentTrackIndex: 0,
+          isPlaying: false,
+          audioCtx: null,
+          oscillator: null
+        }
+      },
+
+      init() {
+        this.initParticles();
+        this.initAmbientGlow();
+        this.initTiltCards();
+        this.loadPreferences();
+      },
+
+      loadPreferences() {
+        try {
+          const savedMotion = localStorage.getItem('samstack_reduced_motion');
+          if (savedMotion === 'true') {
+            this.state.reducedMotion = true;
+            document.body.classList.add('reduced-motion');
+          }
+        } catch (e) {}
+      },
+
+      // Mouse-following radial glow
+      initAmbientGlow() {
+        window.addEventListener('mousemove', (e) => {
+          if (this.state.reducedMotion) return;
+          document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+          document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        });
+      },
+
+      // 3D Tilt Cards Interaction
+      initTiltCards() {
+        document.querySelectorAll('.tilt-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            if (this.state.reducedMotion) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -6;
+            const rotateY = ((x - centerX) / centerX) * 6;
+            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+          });
+        });
+      },
+
+      // Lightweight Animated Background Particle Network
+      initParticles() {
+        const canvas = document.getElementById('particleCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const particles = Array.from({ length: 42 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.6
+        }));
+
+        const animate = () => {
+          ctx.clearRect(0, 0, width, height);
+          if (!this.state.reducedMotion) {
+            particles.forEach((p, idx) => {
+              p.x += p.vx;
+              p.y += p.vy;
+              if (p.x < 0 || p.x > width) p.vx *= -1;
+              if (p.y < 0 || p.y > height) p.vy *= -1;
+
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              ctx.fillStyle = idx % 2 === 0 ? 'rgba(69, 230, 255, 0.55)' : 'rgba(155, 114, 255, 0.45)';
+              ctx.fill();
+
+              for (let j = idx + 1; j < particles.length; j++) {
+                const p2 = particles[j];
+                const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                if (dist < 130) {
+                  ctx.beginPath();
+                  ctx.moveTo(p.x, p.y);
+                  ctx.lineTo(p2.x, p2.y);
+                  ctx.strokeStyle = `rgba(69, 230, 255, ${0.12 * (1 - dist / 130)})`;
+                  ctx.lineWidth = 0.7;
+                  ctx.stroke();
+                }
+              }
+            });
+          }
+          requestAnimationFrame(animate);
+        };
+        animate();
+      },
+
+      toggleLandingMobileMenu() {
+        document.getElementById('landingMobileMenu').classList.toggle('hidden');
+      },
+
+      // =====================================================================
+      // NAVIGATION BETWEEN LANDING, AUTH & DASHBOARD
+      // =====================================================================
+      showLanding() {
+        document.getElementById('landingView').classList.remove('hidden');
+        document.getElementById('authView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('bannerQuickLaunch').classList.remove('hidden');
+        window.scrollTo(0, 0);
+      },
+
+      showAuth(mode = 'signin') {
+        document.getElementById('landingView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.add('hidden');
+        document.getElementById('authView').classList.remove('hidden');
+        this.renderAuthForm(mode);
+      },
+
+      renderAuthForm(mode) {
+        const title = document.getElementById('authTitle');
+        const sub = document.getElementById('authSubtitle');
+        const container = document.getElementById('authFormContainer');
+
+        const forms = {
+          signin: () => {
+            title.textContent = 'Sign In to SAMSTACK';
+            sub.textContent = 'Demo authentication portal — use any sample credentials';
+            container.innerHTML = `
+              <form onsubmit="app.handleAuthSubmit(event, 'signin')" class="space-y-4">
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Email Address</label>
+                  <input type="email" required value="sam.kulkarni@samstack.demo" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="text-secgrey">Password</span>
+                    <button type="button" onclick="app.renderAuthForm('forgot')" class="text-cyan hover:underline cursor-pointer">Forgot Password?</button>
+                  </div>
+                  <div class="relative">
+                    <input id="authPassInput" type="password" required value="DemoPass2026!" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+                    <button type="button" onclick="app.togglePasswordVis('authPassInput')" class="absolute right-3 top-2.5 text-xs text-secgrey hover:text-cyan cursor-pointer">👁️</button>
+                  </div>
+                </div>
+                <button type="submit" class="w-full btn-primary-cyber py-3 rounded-xl text-sm cursor-pointer">Sign In (Demo Mode)</button>
+                <div class="text-center text-xs text-secgrey">
+                  New to SAMSTACK? <button type="button" onclick="app.renderAuthForm('signup')" class="text-cyan font-semibold hover:underline cursor-pointer">Create Account</button>
+                </div>
+              </form>
+            `;
+          },
+          signup: () => {
+            title.textContent = 'Create SAMSTACK Account';
+            sub.textContent = 'Provisions a simulated private personal cloud & workspace identity';
+            container.innerHTML = `
+              <form onsubmit="app.handleAuthSubmit(event, 'verify')" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Full Name</label>
+                  <input type="text" required placeholder="Samrath Kulkarni" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+                </div>
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Email Address</label>
+                  <input type="email" required placeholder="you@domain.com" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+                </div>
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Password</label>
+                  <input id="signupPass" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+                </div>
+                <button type="submit" class="w-full btn-primary-cyber py-3 rounded-xl text-sm cursor-pointer">Continue to Verification →</button>
+                <div class="text-center text-xs text-secgrey">
+                  Already have an account? <button type="button" onclick="app.renderAuthForm('signin')" class="text-cyan font-semibold hover:underline cursor-pointer">Sign In</button>
+                </div>
+              </form>
+            `;
+          },
+          forgot: () => {
+            title.textContent = 'Reset Account Password';
+            sub.textContent = 'Demo recovery flow — sends simulated verification code';
+            container.innerHTML = `
+              <form onsubmit="app.handleAuthSubmit(event, 'reset')" class="space-y-4">
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Registered Email</label>
+                  <input type="email" required value="sam.kulkarni@samstack.demo" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite focus:outline-none focus:border-cyan">
+                </div>
+                <button type="submit" class="w-full btn-primary-cyber py-3 rounded-xl text-sm cursor-pointer">Send Reset Code</button>
+                <button type="button" onclick="app.renderAuthForm('signin')" class="w-full text-xs text-secgrey hover:text-cyan cursor-pointer">← Back to Sign In</button>
+              </form>
+            `;
+          },
+          verify: () => {
+            title.textContent = 'Email Verification';
+            sub.textContent = 'Enter any 6-digit demo code (e.g., 482910)';
+            container.innerHTML = `
+              <form onsubmit="app.handleAuthSubmit(event, 'setup')" class="space-y-4">
+                <input type="text" required maxlength="6" value="482910" class="w-full text-center tracking-[0.5em] font-mono text-lg py-3 rounded-xl bg-midnight border border-cyan/40 text-cyan focus:outline-none">
+                <button type="submit" class="w-full btn-primary-cyber py-3 rounded-xl text-sm cursor-pointer">Verify Email →</button>
+              </form>
+            `;
+          },
+          reset: () => {
+            title.textContent = 'Set New Password';
+            sub.textContent = 'Demo password update';
+            container.innerHTML = `
+              <form onsubmit="app.handleAuthSubmit(event, 'signin')" class="space-y-4">
+                <input type="password" required placeholder="New Password" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                <button type="submit" class="w-full btn-primary-cyber py-3 rounded-xl text-sm cursor-pointer">Update Password &amp; Sign In</button>
+              </form>
+            `;
+          },
+          setup: () => {
+            title.textContent = 'Account Profile Setup';
+            sub.textContent = 'Configure your primary workspace role';
+            container.innerHTML = `
+              <form onsubmit="app.handleAuthSubmit(event, 'enter')" class="space-y-4">
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Primary Workspace Role</label>
+                  <select onchange="app.switchRole(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                    <option value="Teacher">Teacher / Educator</option>
+                    <option value="Student">Student</option>
+                    <option value="Organization Admin">Organization Admin</option>
+                    <option value="Platform Owner">Platform Owner</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full btn-primary-cyber py-3 rounded-xl text-sm cursor-pointer">Launch SAMSTACK Workspace 🚀</button>
+              </form>
+            `;
+          }
+        };
+
+        if (forms[mode]) forms[mode]();
+      },
+
+      togglePasswordVis(inputId) {
+        const el = document.getElementById(inputId);
+        if (el) el.type = el.type === 'password' ? 'text' : 'password';
+      },
+
+      handleAuthSubmit(e, nextStep) {
+        e.preventDefault();
+        if (nextStep === 'signin' || nextStep === 'enter') {
+          this.quickDemoEnter();
+        } else {
+          this.showToast('Demo step verified!', 'success');
+          this.renderAuthForm(nextStep);
+        }
+      },
+
+      quickDemoEnter(targetTab = 'overview') {
+        document.getElementById('landingView').classList.add('hidden');
+        document.getElementById('authView').classList.add('hidden');
+        document.getElementById('dashboardView').classList.remove('hidden');
+        document.getElementById('bannerQuickLaunch').classList.add('hidden');
+        this.navigateDashboard(targetTab);
+        this.showToast('Welcome back, Sam! Demo Cloud Workspace loaded.', 'success');
+      },
+
+      logout() {
+        this.stopAudio();
+        this.showLanding();
+        this.showToast('Exited Demo Dashboard.', 'info');
+      },
+
+      toggleDashboardSidebar(open) {
+        const sb = document.getElementById('dashboardSidebar');
+        const bd = document.getElementById('sidebarBackdrop');
+        if (open) {
+          sb.classList.remove('-translate-x-full');
+          bd.classList.remove('hidden');
+        } else {
+          sb.classList.add('-translate-x-full');
+          bd.classList.add('hidden');
+        }
+      },
+
+      switchRole(newRole) {
+        this.state.currentRole = newRole;
+        const headerRole = document.getElementById('headerUserRole');
+        const selector = document.getElementById('globalRoleSelector');
+        if (headerRole) headerRole.textContent = newRole;
+        if (selector) selector.value = newRole;
+        this.showToast(`Switched active RBAC role to: ${newRole}`, 'info');
+        if (!document.getElementById('dashboardView').classList.contains('hidden')) {
+          this.renderDashboardTab();
+        }
+      },
+
+      navigateDashboard(tab, fileCategory = null) {
+        this.state.activeTab = tab;
+        if (fileCategory) {
+          this.state.fileCategoryFilter = fileCategory;
+        }
+        this.toggleDashboardSidebar(false);
+
+        // Update Active Sidebar Styling
+        document.querySelectorAll('#sidebarNav .nav-item').forEach((btn) => {
+          if (btn.dataset.tab === tab) {
+            btn.classList.add('bg-gradient-to-r', 'from-cyan/20', 'to-neonblue/15', 'text-cyan', 'border', 'border-cyan/35');
+          } else {
+            btn.classList.remove('bg-gradient-to-r', 'from-cyan/20', 'to-neonblue/15', 'text-cyan', 'border', 'border-cyan/35');
+            btn.classList.add('text-secgrey', 'hover:bg-secnavy/60', 'hover:text-mainwhite');
+          }
+        });
+
+        this.renderDashboardTab();
+      },
+
+      handleGlobalSearch(val) {
+        this.state.fileSearchQuery = val.trim().toLowerCase();
+        if (['my-files', 'photos', 'videos', 'music', 'documents'].includes(this.state.activeTab)) {
+          this.renderDashboardTab();
+        } else if (val.trim().length > 1) {
+          this.navigateDashboard('my-files', 'all');
+        }
+      },
+
+      getStorageStats() {
+        const usedMB = this.state.personalFiles.reduce((acc, f) => acc + f.sizeMB, 0);
+        const usedGB = +(usedMB / 1024 + 18.2).toFixed(2); // Base sample data + active files
+        const totalGB = this.state.user.storageLimitGB;
+        const availGB = +(totalGB - usedGB).toFixed(2);
+        return { usedGB, totalGB, availGB, percent: Math.min(100, Math.round((usedGB / totalGB) * 100)) };
+      },
+
+      // =====================================================================
+      // DASHBOARD VIEW RENDERER
+      // =====================================================================
+      renderDashboardTab() {
+        const container = document.getElementById('dashboardMainContent');
+        const tab = this.state.activeTab;
+
+        if (tab === 'overview') {
+          container.innerHTML = this.buildOverviewHTML();
+        } else if (['my-files', 'photos', 'videos', 'music', 'documents'].includes(tab)) {
+          container.innerHTML = this.buildPersonalCloudHTML();
+        } else if (tab === 'shared') {
+          container.innerHTML = this.buildSharedHTML();
+        } else if (tab === 'organizations') {
+          container.innerHTML = this.buildOrganizationsHTML();
+        } else if (tab === 'classrooms') {
+          container.innerHTML = this.buildClassroomsHTML();
+        } else if (tab === 'assignments') {
+          container.innerHTML = this.buildAssignmentsHTML();
+        } else if (tab === 'notifications') {
+          container.innerHTML = this.buildNotificationsHTML();
+        } else if (tab === 'activity') {
+          container.innerHTML = this.buildActivityHTML();
+        } else if (tab === 'trash') {
+          container.innerHTML = this.buildTrashHTML();
+        } else if (tab === 'analytics') {
+          container.innerHTML = this.buildAnalyticsHTML();
+        } else if (tab === 'profile' || tab === 'settings') {
+          container.innerHTML = this.buildSettingsProfileHTML();
+        } else if (tab === 'help') {
+          container.innerHTML = this.buildHelpHTML();
+        }
+      },
+
+      // 1. OVERVIEW TAB
+      buildOverviewHTML() {
+        const stats = this.getStorageStats();
+        const activeAssignmentsCount = this.state.assignments.filter(a => a.status !== 'Reviewed').length;
+
+        return `
+          <!-- Welcome Banner -->
+          <div class="glass-panel neon-border-gradient rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan/15 border border-cyan/30 font-mono text-[11px] text-cyan mb-3">
+                <span>🔒 PERSONAL VAULT ISOLATED</span> • <span>ROLE: ${this.state.currentRole.toUpperCase()}</span>
+              </div>
+              <h1 class="font-heading text-2xl sm:text-3xl font-bold">Welcome back, ${this.state.user.name}.</h1>
+              <p class="text-sm text-secgrey mt-1">Your digital workspace is ready. Everything you need, connected in one place.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="app.openUploadModal()" class="btn-primary-cyber px-5 py-2.5 rounded-xl text-xs cursor-pointer">⬆️ Upload to Personal Cloud</button>
+              <button onclick="app.navigateDashboard('classrooms')" class="btn-glass-cyber px-5 py-2.5 rounded-xl text-xs font-semibold cursor-pointer">🎓 Open Classroom</button>
+            </div>
+          </div>
+
+          <!-- 6 Animated Statistics Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="glass-card-3d rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Total Files</div>
+              <div class="font-mono text-2xl font-bold text-cyan mt-1">${this.state.personalFiles.length + 124}</div>
+              <div class="text-[11px] text-emerald mt-1">Personal Vault</div>
+            </div>
+            <div class="glass-card-3d rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Storage Used</div>
+              <div class="font-mono text-2xl font-bold text-neonblue mt-1">${stats.usedGB} GB</div>
+              <div class="text-[11px] text-secgrey mt-1">of ${stats.totalGB} GB</div>
+            </div>
+            <div class="glass-card-3d rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Available</div>
+              <div class="font-mono text-2xl font-bold text-emerald mt-1">${stats.availGB} GB</div>
+              <div class="text-[11px] text-secgrey mt-1">${100 - stats.percent}% Free</div>
+            </div>
+            <div class="glass-card-3d rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Organizations</div>
+              <div class="font-mono text-2xl font-bold text-royalpurple mt-1">${this.state.organizations.length}</div>
+              <div class="text-[11px] text-secgrey mt-1">Isolated Tenants</div>
+            </div>
+            <div class="glass-card-3d rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Active Assignments</div>
+              <div class="font-mono text-2xl font-bold text-amber-300 mt-1">${activeAssignmentsCount}</div>
+              <div class="text-[11px] text-secgrey mt-1">BCA FY Classroom</div>
+            </div>
+            <div class="glass-card-3d rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Recent Uploads</div>
+              <div class="font-mono text-2xl font-bold text-iceblue mt-1">+5</div>
+              <div class="text-[11px] text-emerald mt-1">This Week</div>
+            </div>
+          </div>
+
+          <!-- Quick Access Categories -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <button onclick="app.navigateDashboard('photos', 'photo')" class="glass-panel hover:border-cyan/50 p-4 rounded-2xl flex items-center gap-3.5 text-left transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-cyan/15 text-cyan flex items-center justify-center text-lg">🖼️</div>
+              <div>
+                <div class="text-sm font-semibold">Photos Gallery</div>
+                <div class="text-xs text-secgrey font-mono">Lightbox Viewer</div>
+              </div>
+            </button>
+            <button onclick="app.navigateDashboard('videos', 'video')" class="glass-panel hover:border-neonblue/50 p-4 rounded-2xl flex items-center gap-3.5 text-left transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-neonblue/15 text-neonblue flex items-center justify-center text-lg">🎬</div>
+              <div>
+                <div class="text-sm font-semibold">Video Library</div>
+                <div class="text-xs text-secgrey font-mono">HTML5 Player</div>
+              </div>
+            </button>
+            <button onclick="app.navigateDashboard('music', 'audio')" class="glass-panel hover:border-royalpurple/50 p-4 rounded-2xl flex items-center gap-3.5 text-left transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-royalpurple/15 text-royalpurple flex items-center justify-center text-lg">🎵</div>
+              <div>
+                <div class="text-sm font-semibold">MP3 Music</div>
+                <div class="text-xs text-secgrey font-mono">Playlist &amp; Synth</div>
+              </div>
+            </button>
+            <button onclick="app.navigateDashboard('documents', 'document')" class="glass-panel hover:border-emerald/50 p-4 rounded-2xl flex items-center gap-3.5 text-left transition cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-emerald/15 text-emerald flex items-center justify-center text-lg">📄</div>
+              <div>
+                <div class="text-sm font-semibold">Documents &amp; PDFs</div>
+                <div class="text-xs text-secgrey font-mono">Instant Preview</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Main Widgets Grid -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Recent Personal Files -->
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-heading text-lg font-bold">Recent Personal Cloud Files</h3>
+                <button onclick="app.navigateDashboard('my-files', 'all')" class="text-xs text-cyan hover:underline cursor-pointer">View All →</button>
+              </div>
+              <div class="space-y-2.5">
+                ${this.state.personalFiles.slice(0, 4).map(f => `
+                  <div onclick="app.openFilePreview('${f.id}')" class="flex items-center justify-between p-3 rounded-2xl bg-darkblue/80 hover:bg-secnavy border border-white/5 hover:border-cyan/30 transition cursor-pointer">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="text-xl">${this.getFileIcon(f.type)}</span>
+                      <div class="truncate">
+                        <div class="text-sm font-medium truncate">${f.name}</div>
+                        <div class="font-mono text-[11px] text-secgrey">${f.ext} • ${f.sizeMB} MB • ${f.date}</div>
+                      </div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan/10 text-cyan font-mono text-[11px]">Preview</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Storage & Assignment Summary -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="glass-panel rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-heading text-lg font-bold">Storage Allocation</h3>
+                  <span class="font-mono text-xs text-cyan">${stats.percent}% Used</span>
+                </div>
+                <div class="h-3 w-full bg-midnight rounded-full overflow-hidden flex">
+                  <div class="bg-cyan h-full" style="width: 35%" title="Videos"></div>
+                  <div class="bg-royalpurple h-full" style="width: 28%" title="Photos"></div>
+                  <div class="bg-emerald h-full" style="width: 22%" title="Documents"></div>
+                  <div class="bg-neonblue h-full" style="width: 15%" title="Audio"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs text-secgrey font-mono">
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-cyan"></span>Videos: 6.8 GB</div>
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-royalpurple"></span>Photos: 5.1 GB</div>
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald"></span>Docs: 4.1 GB</div>
+                  <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-neonblue"></span>Audio: 2.2 GB</div>
+                </div>
+              </div>
+
+              <div class="glass-panel rounded-3xl p-6 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-heading text-lg font-bold">Classroom Assignments</h3>
+                  <button onclick="app.navigateDashboard('assignments')" class="text-xs text-royalpurple hover:underline cursor-pointer">Open →</button>
+                </div>
+                ${this.state.assignments.slice(0, 2).map(a => `
+                  <div class="p-3 rounded-2xl bg-darkblue/80 border border-white/5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold truncate">${a.title}</div>
+                      <div class="font-mono text-[10px] text-secgrey">Due: ${a.dueDate}</div>
+                    </div>
+                    ${this.renderStatusBadge(a.status)}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 2. PERSONAL CLOUD STORAGE (MY FILES, PHOTOS, VIDEOS, MUSIC, DOCUMENTS)
+      buildPersonalCloudHTML() {
+        const cat = this.state.fileCategoryFilter;
+        const titles = {
+          all: 'My Personal Cloud Files',
+          photo: 'Personal Photos Gallery',
+          video: 'Personal Video Library',
+          audio: 'Personal MP3 Music Library',
+          document: 'Personal Documents & Archives'
+        };
+
+        let files = [...this.state.personalFiles];
+        if (cat !== 'all') {
+          files = files.filter(f => f.type === cat);
+        }
+        if (this.state.fileSearchQuery) {
+          files = files.filter(f => f.name.toLowerCase().includes(this.state.fileSearchQuery));
+        }
+
+        if (this.state.fileSortBy === 'name-asc') {
+          files.sort((a, b) => a.name.localeCompare(b.name));
+        } else if (this.state.fileSortBy === 'size-desc') {
+          files.sort((a, b) => b.sizeMB - a.sizeMB);
+        } else {
+          files.sort((a, b) => b.date.localeCompare(a.date));
+        }
+
+        const audioTracks = this.state.personalFiles.filter(f => f.type === 'audio');
+
+        return `
+          <!-- Header & Isolation Notice -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-heading text-2xl font-bold">${titles[cat] || 'Personal Cloud'}</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald/15 border border-emerald/35 text-emerald font-mono text-[10px]">PRIVATE VAULT</span>
+              </div>
+              <p class="text-xs text-secgrey mt-1">Strictly isolated from VIIT College, Apex Hospital, and all shared organization storage.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button onclick="app.openCreateFolderModal()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">📁 New Folder</button>
+              <button onclick="app.openUploadModal()" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">⬆️ Upload Files</button>
+            </div>
+          </div>
+
+          <!-- Dedicated MP3 Player Bar when viewing Music -->
+          ${cat === 'audio' ? `
+            <div class="glass-panel neon-border-gradient rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-royalpurple to-cyan flex items-center justify-center text-midnight font-bold text-xl">🎵</div>
+                <div>
+                  <div class="font-mono text-[10px] text-cyan uppercase">SAMSTACK SYNTH AUDIO ENGINE</div>
+                  <div class="font-heading font-bold text-base" id="nowPlayingTitle">${audioTracks[this.state.audioPlayer.currentTrackIndex]?.name || 'No Track'}</div>
+                  <div class="text-xs text-secgrey">Interactive WebAudio Demo Synthesizer</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="app.prevTrack()" class="p-2.5 rounded-xl bg-secnavy hover:bg-cyan/20 text-mainwhite cursor-pointer">⏮️</button>
+                <button onclick="app.togglePlayAudio()" id="audioPlayPauseBtn" class="px-5 py-2.5 rounded-xl btn-primary-cyber text-xs cursor-pointer">
+                  ${this.state.audioPlayer.isPlaying ? '⏸️ Pause' : '▶️ Play Track'}
+                </button>
+                <button onclick="app.nextTrack()" class="p-2.5 rounded-xl bg-secnavy hover:bg-cyan/20 text-mainwhite cursor-pointer">⏭️</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Filter, Sort & View Controls -->
+          <div class="glass-panel rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              ${['all', 'photo', 'video', 'audio', 'document'].map(c => `
+                <button onclick="app.setFileCategory('${c}')" class="px-3 py-1.5 rounded-xl capitalize transition cursor-pointer ${cat === c ? 'bg-cyan text-midnight font-bold' : 'bg-darkblue text-secgrey hover:text-mainwhite'}">
+                  ${c === 'all' ? 'All Files' : c + 's'}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <select onchange="app.setFileSort(this.value)" class="bg-darkblue border border-white/15 rounded-xl px-3 py-1.5 text-xs text-mainwhite focus:outline-none">
+                <option value="date-desc" ${this.state.fileSortBy === 'date-desc' ? 'selected' : ''}>Newest First</option>
+                <option value="name-asc" ${this.state.fileSortBy === 'name-asc' ? 'selected' : ''}>Name (A–Z)</option>
+                <option value="size-desc" ${this.state.fileSortBy === 'size-desc' ? 'selected' : ''}>Largest Size</option>
+              </select>
+
+              <div class="flex rounded-xl bg-darkblue p-1 border border-white/10">
+                <button onclick="app.setFileViewMode('grid')" class="px-2.5 py-1 rounded-lg text-xs cursor-pointer ${this.state.fileViewMode === 'grid' ? 'bg-secnavy text-cyan' : 'text-secgrey'}">Grid</button>
+                <button onclick="app.setFileViewMode('list')" class="px-2.5 py-1 rounded-lg text-xs cursor-pointer ${this.state.fileViewMode === 'list' ? 'bg-secnavy text-cyan' : 'text-secgrey'}">List</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Folders Row (in All Files view) -->
+          ${cat === 'all' ? `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              ${this.state.folders.map(fld => `
+                <div onclick="app.showToast('Opened folder: ${fld.name}', 'info')" class="glass-panel hover:border-cyan/40 rounded-2xl p-4 flex items-center gap-3 cursor-pointer transition">
+                  <span class="text-2xl">📂</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold truncate">${fld.name}</div>
+                    <div class="font-mono text-[11px] text-secgrey">${fld.itemCount} items</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Files Grid or List -->
+          ${files.length === 0 ? `
+            <div class="glass-panel rounded-3xl p-12 text-center space-y-3">
+              <div class="text-4xl">📭</div>
+              <div class="font-heading text-lg font-bold">No matching files found</div>
+              <p class="text-xs text-secgrey">Upload a new file or clear your search filter.</p>
+            </div>
+          ` : this.state.fileViewMode === 'grid' ? `
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${files.map(f => `
+                <div class="glass-card-3d rounded-3xl p-4 flex flex-col justify-between space-y-4">
+                  <div onclick="app.openFilePreview('${f.id}')" class="cursor-pointer space-y-3">
+                    <div class="h-32 rounded-2xl bg-gradient-to-br ${f.gradient || 'from-secnavy to-darkblue'} border border-white/10 flex flex-col items-center justify-center relative overflow-hidden group">
+                      <span class="text-4xl group-hover:scale-110 transition">${this.getFileIcon(f.type)}</span>
+                      <span class="mt-2 px-2 py-0.5 rounded bg-midnight/80 font-mono text-[10px] text-cyan">${f.ext}</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-semibold truncate" title="${f.name}">${f.name}</div>
+                      <div class="font-mono text-[11px] text-secgrey mt-0.5">${f.sizeMB} MB • ${f.date}</div>
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                    <button onclick="app.openFilePreview('${f.id}')" class="text-cyan hover:underline cursor-pointer">Open</button>
+                    <div class="flex items-center gap-2">
+                      <button onclick="app.openShareModal('${f.id}')" title="Share" class="p-1.5 rounded-lg bg-darkblue hover:bg-cyan/20 text-secgrey hover:text-cyan cursor-pointer">🔗</button>
+                      <button onclick="app.openRenameModal('${f.id}')" title="Rename" class="p-1.5 rounded-lg bg-darkblue hover:bg-neonblue/20 text-secgrey hover:text-neonblue cursor-pointer">✏️</button>
+                      <button onclick="app.deleteFile('${f.id}')" title="Move to Trash" class="p-1.5 rounded-lg bg-darkblue hover:bg-red-500/20 text-secgrey hover:text-red-400 cursor-pointer">🗑️</button>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="glass-panel rounded-3xl overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-white/10 text-secgrey font-mono">
+                  <tr>
+                    <th class="p-4">Name</th>
+                    <th class="p-4">Type</th>
+                    <th class="p-4">Size</th>
+                    <th class="p-4">Modified</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  ${files.map(f => `
+                    <tr class="hover:bg-secnavy/50 transition">
+                      <td class="p-4 font-medium flex items-center gap-2.5 cursor-pointer" onclick="app.openFilePreview('${f.id}')">
+                        <span>${this.getFileIcon(f.type)}</span>
+                        <span class="hover:text-cyan">${f.name}</span>
+                      </td>
+                      <td class="p-4 font-mono text-cyan">${f.ext}</td>
+                      <td class="p-4 font-mono">${f.sizeMB} MB</td>
+                      <td class="p-4 font-mono text-secgrey">${f.date}</td>
+                      <td class="p-4 text-right space-x-2">
+                        <button onclick="app.openFilePreview('${f.id}')" class="px-2.5 py-1 rounded-lg bg-cyan/15 text-cyan cursor-pointer">Preview</button>
+                        <button onclick="app.openShareModal('${f.id}')" class="px-2.5 py-1 rounded-lg bg-darkblue text-secgrey hover:text-white cursor-pointer">Share</button>
+                        <button onclick="app.deleteFile('${f.id}')" class="px-2.5 py-1 rounded-lg bg-red-500/15 text-red-300 cursor-pointer">Trash</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        `;
+      },
+
+      setFileCategory(cat) {
+        this.state.fileCategoryFilter = cat;
+        this.renderDashboardTab();
+      },
+      setFileSort(sort) {
+        this.state.fileSortBy = sort;
+        this.renderDashboardTab();
+      },
+      setFileViewMode(mode) {
+        this.state.fileViewMode = mode;
+        this.renderDashboardTab();
+      },
+
+      // 3. SHARED WITH ME TAB
+      buildSharedHTML() {
+        return `
+          <div class="space-y-6">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Permission-Based Shared Files</h1>
+              <p class="text-xs text-secgrey mt-1">All sharing in SAMSTACK is explicitly permission-scoped with expiration windows. Private files are never exposed publicly by default.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5">
+              ${this.state.sharedWithMe.map(item => `
+                <div class="glass-panel rounded-3xl p-5 space-y-3">
+                  <div class="flex items-start justify-between">
+                    <div>
+                      <div class="font-semibold text-base">${item.name}</div>
+                      <div class="text-xs text-secgrey mt-0.5">Shared by: ${item.owner}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full font-mono text-[10px] ${item.permission === 'Editor' ? 'bg-royalpurple/20 text-royalpurple border border-royalpurple/40' : 'bg-cyan/15 text-cyan border border-cyan/35'}">
+                      ${item.permission}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs font-mono text-secgrey">
+                    <span>Expires: ${item.expires} • ${item.sizeMB} MB</span>
+                    <button onclick="app.showToast('Opened shared file in ${item.permission} mode.', 'success')" class="text-cyan hover:underline cursor-pointer">Open File →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      // 4. ORGANIZATIONS TAB
+      buildOrganizationsHTML() {
+        const org = this.state.organizations.find(o => o.id === this.state.activeOrgId) || this.state.organizations[0];
+        const canManage = ['Platform Owner', 'Organization Admin'].includes(this.state.currentRole);
+
+        return `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Organization Workspaces</h1>
+              <p class="text-xs text-secgrey mt-1">Multi-tenant isolated workspaces for schools, colleges, businesses &amp; hospitals.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <select onchange="app.switchOrganization(this.value)" class="bg-darkblue border border-cyan/35 rounded-xl px-3.5 py-2 text-xs font-semibold text-cyan">
+                ${this.state.organizations.map(o => `<option value="${o.id}" ${o.id === org.id ? 'selected' : ''}>${o.name} (${o.type})</option>`).join('')}
+              </select>
+              <button onclick="app.openCreateOrgModal()" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">+ Create Organization</button>
+            </div>
+          </div>
+
+          <div class="glass-panel neon-border-gradient rounded-3xl p-6 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+              <div>
+                <span class="font-mono text-[11px] text-royalpurple uppercase">${org.type}</span>
+                <h2 class="font-heading text-2xl font-bold mt-0.5">${org.name}</h2>
+                <div class="text-xs text-secgrey mt-1">Your Active Role: <span class="text-cyan font-mono font-semibold">${this.state.currentRole}</span></div>
+              </div>
+              <div class="flex gap-2">
+                ${canManage ? `<button onclick="app.openInviteMemberModal()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">✉️ Invite Member</button>` : `<span class="px-3 py-1.5 rounded-xl bg-secnavy text-xs font-mono text-secgrey">Admin actions restricted for ${this.state.currentRole}</span>`}
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-darkblue/90 border border-white/10">
+                <div class="text-xs text-secgrey">Active Members</div>
+                <div class="font-mono text-2xl font-bold text-cyan mt-1">${org.membersCount}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-darkblue/90 border border-white/10">
+                <div class="text-xs text-secgrey">Departments</div>
+                <div class="font-mono text-2xl font-bold text-royalpurple mt-1">${org.departments.length}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-darkblue/90 border border-white/10">
+                <div class="text-xs text-secgrey">Org Storage Pool</div>
+                <div class="font-mono text-2xl font-bold text-emerald mt-1">${org.storageUsedGB} / ${org.storageCapGB} GB</div>
+              </div>
+            </div>
+
+            <!-- Departments & Announcements -->
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <h3 class="font-heading font-bold text-base">Isolated Departments</h3>
+                ${org.departments.map(d => `
+                  <div class="p-3.5 rounded-2xl bg-darkblue/80 border border-white/10 flex items-center justify-between">
+                    <span class="text-sm font-medium">${d}</span>
+                    <span class="font-mono text-[10px] text-emerald">Tenant Scoped</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="space-y-3">
+                <h3 class="font-heading font-bold text-base">Organization Announcements</h3>
+                ${org.announcements.map(a => `
+                  <div class="p-4 rounded-2xl bg-darkblue/80 border border-white/10 space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                      <span class="font-semibold text-cyan">${a.title}</span>
+                      <span class="font-mono text-[10px] text-secgrey">${a.date}</span>
+                    </div>
+                    <p class="text-xs text-secgrey leading-relaxed">${a.body}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      switchOrganization(orgId) {
+        this.state.activeOrgId = orgId;
+        this.renderDashboardTab();
+      },
+
+      // 5. CLASSROOMS TAB (VIIT COLLEGE -> BCA DEPT -> FIRST YEAR -> BCA FY CLASSROOM)
+      buildClassroomsHTML() {
+        const cls = this.state.classrooms[0];
+        const isTeacher = ['Teacher', 'Organization Admin', 'Platform Owner'].includes(this.state.currentRole);
+
+        return `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="font-mono text-xs text-cyan">${cls.orgName} → ${cls.department} → ${cls.year}</div>
+              <h1 class="font-heading text-2xl font-bold mt-1">${cls.name}</h1>
+              <p class="text-xs text-secgrey mt-0.5">Instructor: ${cls.teacher} • ${cls.studentsCount} Enrolled Students</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${isTeacher ? `
+                <button onclick="app.openNewResourceModal()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">+ Share Study Material</button>
+                <button onclick="app.openCreateAssignmentModal()" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">+ Create Assignment</button>
+              ` : `
+                <button onclick="app.navigateDashboard('assignments')" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">View My Assignments →</button>
+              `}
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- Study Materials & Notes -->
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-4">
+              <h3 class="font-heading text-lg font-bold">Classroom Study Materials &amp; Notes</h3>
+              <div class="space-y-3">
+                ${cls.resources.map(r => `
+                  <div class="p-4 rounded-2xl bg-darkblue/85 border border-white/10 flex items-center justify-between gap-3">
+                    <div>
+                      <div class="text-sm font-semibold">${r.title}</div>
+                      <div class="font-mono text-[11px] text-secgrey">${r.type} • ${r.size} • Uploaded ${r.uploaded}</div>
+                    </div>
+                    <button onclick="app.showToast('Downloaded ${r.title} (Demo)', 'success')" class="px-3 py-1.5 rounded-xl bg-cyan/15 text-cyan text-xs font-mono cursor-pointer">Download</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Classroom Assignments Overview -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-heading text-lg font-bold">Active Assignments</h3>
+                <button onclick="app.navigateDashboard('assignments')" class="text-xs text-cyan hover:underline cursor-pointer">Manage All →</button>
+              </div>
+              <div class="space-y-3">
+                ${this.state.assignments.map(a => `
+                  <div class="p-3.5 rounded-2xl bg-darkblue/85 border border-white/10 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="text-xs font-semibold">${a.title}</div>
+                      ${this.renderStatusBadge(a.status)}
+                    </div>
+                    <div class="flex items-center justify-between font-mono text-[10px] text-secgrey">
+                      <span>Due: ${a.dueDate}</span>
+                      <span>Max Marks: ${a.maxMarks}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 6. COMPLETE ASSIGNMENT MANAGEMENT SYSTEM
+      buildAssignmentsHTML() {
+        const isTeacher = ['Teacher', 'Organization Admin', 'Platform Owner'].includes(this.state.currentRole);
+        const total = this.state.assignments.length;
+        const pending = this.state.assignments.filter(a => ['Assigned', 'In Progress', 'Returned for Changes'].includes(a.status)).length;
+        const submitted = this.state.assignments.filter(a => ['Submitted', 'Under Review'].includes(a.status)).length;
+        const reviewed = this.state.assignments.filter(a => a.status === 'Reviewed').length;
+
+        return `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Assignment Workflow Center</h1>
+              <p class="text-xs text-secgrey mt-1">
+                Active Perspective: <span class="text-cyan font-mono font-semibold">${isTeacher ? 'Teacher Review & Grading Mode' : 'Student Submission & Progress Mode'}</span>
+                (Switch role in sidebar to test both workflows)
+              </p>
+            </div>
+            ${isTeacher ? `
+              <button onclick="app.openCreateAssignmentModal()" class="btn-primary-cyber px-5 py-2.5 rounded-xl text-xs cursor-pointer">+ Publish New Assignment</button>
+            ` : ''}
+          </div>
+
+          <!-- Summary Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Total Assignments</div>
+              <div class="font-mono text-2xl font-bold text-mainwhite mt-1">${total}</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Pending Action</div>
+              <div class="font-mono text-2xl font-bold text-amber-300 mt-1">${pending}</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Submitted</div>
+              <div class="font-mono text-2xl font-bold text-cyan mt-1">${submitted}</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-4">
+              <div class="text-xs text-secgrey">Reviewed &amp; Graded</div>
+              <div class="font-mono text-2xl font-bold text-emerald mt-1">${reviewed}</div>
+            </div>
+          </div>
+
+          <!-- Assignment Cards -->
+          <div class="space-y-4">
+            ${this.state.assignments.map(a => `
+              <div class="glass-panel rounded-3xl p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                      <h3 class="font-heading text-lg font-bold">${a.title}</h3>
+                      ${this.renderStatusBadge(a.status)}
+                    </div>
+                    <div class="font-mono text-xs text-secgrey mt-1">${a.classroom} • Due Date: ${a.dueDate} • Max Marks: ${a.maxMarks}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    ${isTeacher ? `
+                      <button onclick="app.openGradeAssignmentModal('${a.id}')" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">
+                        ${a.status === 'Reviewed' ? 'Update Grade' : 'Review & Grade'}
+                      </button>
+                    ` : `
+                      <button onclick="app.openSubmitAssignmentModal('${a.id}')" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">
+                        ${a.studentSubmission ? 'Resubmit Work' : 'Upload Submission'}
+                      </button>
+                    `}
+                  </div>
+                </div>
+
+                <p class="text-xs text-secgrey bg-darkblue/70 p-3.5 rounded-2xl border border-white/5">${a.instructions}</p>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10 text-xs">
+                  <div>
+                    <span class="text-secgrey">Submission: </span>
+                    <span class="font-mono text-cyan">${a.studentSubmission || 'Not submitted yet'}</span>
+                  </div>
+                  ${a.marks !== null ? `
+                    <div class="font-mono text-emerald font-semibold">
+                      Score: ${a.marks}/${a.maxMarks} — "${a.feedback}"
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      renderStatusBadge(status) {
+        const map = {
+          'Assigned': 'bg-neonblue/20 text-neonblue border-neonblue/40',
+          'In Progress': 'bg-cyan/20 text-cyan border-cyan/40',
+          'Submitted': 'bg-royalpurple/20 text-royalpurple border-royalpurple/40',
+          'Under Review': 'bg-amber-500/20 text-amber-300 border-amber-400/40',
+          'Reviewed': 'bg-emerald/20 text-emerald border-emerald/40',
+          'Returned for Changes': 'bg-orange-500/20 text-orange-300 border-orange-400/40',
+          'Overdue': 'bg-red-500/20 text-red-300 border-red-400/40'
+        };
+        return `<span class="px-2.5 py-0.5 rounded-full border font-mono text-[10px] ${map[status] || 'bg-secnavy text-secgrey'}">${status}</span>`;
+      },
+
+      // 7. NOTIFICATIONS TAB
+      buildNotificationsHTML() {
+        return `
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Notification Centre</h1>
+              <p class="text-xs text-secgrey mt-1">Real-time alerts across your Personal Cloud, Organizations, and Classrooms.</p>
+            </div>
+            <button onclick="app.markAllNotificationsRead()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer">✓ Mark All as Read</button>
+          </div>
+
+          <div class="space-y-3">
+            ${this.state.notifications.map(n => `
+              <div onclick="app.toggleNotificationRead('${n.id}')" class="glass-panel rounded-2xl p-4 flex items-center justify-between gap-4 cursor-pointer border ${n.read ? 'border-white/5 opacity-75' : 'border-cyan/40'}">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-2.5 h-2.5 rounded-full ${n.read ? 'bg-secgrey/40' : 'bg-cyan'}"></span>
+                  <div>
+                    <div class="font-mono text-[10px] text-cyan uppercase">${n.category}</div>
+                    <div class="text-sm font-medium">${n.title}</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[11px] text-secgrey shrink-0">${n.time}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      markAllNotificationsRead() {
+        this.state.notifications.forEach(n => n.read = true);
+        this.updateNotifBadges();
+        this.renderDashboardTab();
+        this.showToast('All notifications marked as read.', 'info');
+      },
+
+      toggleNotificationRead(id) {
+        const n = this.state.notifications.find(x => x.id === id);
+        if (n) n.read = !n.read;
+        this.updateNotifBadges();
+        this.renderDashboardTab();
+      },
+
+      updateNotifBadges() {
+        const unread = this.state.notifications.filter(n => !n.read).length;
+        const badge = document.getElementById('sidebarNotifBadge');
+        const dot = document.getElementById('headerNotifDot');
+        if (badge) badge.textContent = unread;
+        if (dot) dot.style.display = unread > 0 ? 'block' : 'none';
+      },
+
+      // 8. RECENT ACTIVITY TAB
+      buildActivityHTML() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Audit &amp; Activity History</h1>
+              <p class="text-xs text-secgrey mt-1">Chronological log of personal vault operations and workspace interactions.</p>
+            </div>
+            <div class="glass-panel rounded-3xl p-6 space-y-4">
+              ${this.state.activityLog.map(log => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10 last:border-0 last:pb-0">
+                  <div>
+                    <div class="text-sm font-semibold">${log.action}: <span class="text-cyan">${log.target}</span></div>
+                    <div class="font-mono text-[11px] text-secgrey">Scope: ${log.scope}</div>
+                  </div>
+                  <span class="font-mono text-xs text-secgrey">${log.time}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      // 9. TRASH TAB
+      buildTrashHTML() {
+        return `
+          <div class="space-y-5">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Personal Cloud Trash</h1>
+              <p class="text-xs text-secgrey mt-1">Deleted files remain recoverable before permanent purge.</p>
+            </div>
+            ${this.state.trashedFiles.length === 0 ? `
+              <div class="glass-panel rounded-3xl p-10 text-center text-sm text-secgrey">Trash is empty.</div>
+            ` : `
+              <div class="glass-panel rounded-3xl p-5 space-y-3">
+                ${this.state.trashedFiles.map(f => `
+                  <div class="flex items-center justify-between p-3.5 rounded-2xl bg-darkblue border border-white/10">
+                    <div>
+                      <div class="text-sm font-semibold">${f.name}</div>
+                      <div class="font-mono text-[11px] text-secgrey">${f.ext} • ${f.sizeMB} MB • Deleted ${f.deletedDate}</div>
+                    </div>
+                    <div class="flex gap-2">
+                      <button onclick="app.restoreFile('${f.id}')" class="px-3 py-1.5 rounded-xl bg-emerald/20 text-emerald text-xs font-semibold cursor-pointer">Restore</button>
+                      <button onclick="app.purgeFile('${f.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/20 text-red-300 text-xs cursor-pointer">Delete Forever</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+      },
+
+      // 10. STORAGE ANALYTICS TAB (SVG CHARTS)
+      buildAnalyticsHTML() {
+        const stats = this.getStorageStats();
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Storage Telemetry &amp; Analytics</h1>
+              <p class="text-xs text-secgrey mt-1">Interactive breakdown of personal vault capacity and organization storage pools.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 font-mono text-[11px]">
+              SAMPLE TELEMETRY DATA
+            </span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <!-- SVG Donut Chart: Category Breakdown -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 flex flex-col items-center justify-center space-y-4">
+              <h3 class="font-heading font-bold text-base self-start">Personal Vault Breakdown</h3>
+              <svg width="200" height="200" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="72" fill="none" stroke="#111C33" stroke-width="24"/>
+                <circle cx="100" cy="100" r="72" fill="none" stroke="#45E6FF" stroke-width="24" stroke-dasharray="160 452" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="72" fill="none" stroke="#9B72FF" stroke-width="24" stroke-dasharray="120 452" stroke-dashoffset="-160" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="72" fill="none" stroke="#43E6B1" stroke-width="24" stroke-dasharray="95 452" stroke-dashoffset="-280" transform="rotate(-90 100 100)"/>
+                <text x="100" y="96" text-anchor="middle" fill="#F5F8FF" font-family="JetBrains Mono" font-size="18" font-weight="bold">${stats.usedGB}GB</text>
+                <text x="100" y="116" text-anchor="middle" fill="#A0AEC7" font-family="Inter" font-size="11">of ${stats.totalGB}GB</text>
+              </svg>
+              <div class="grid grid-cols-2 gap-3 w-full text-xs font-mono">
+                <div class="p-2 rounded-xl bg-darkblue flex justify-between"><span class="text-cyan">Videos</span><span>37%</span></div>
+                <div class="p-2 rounded-xl bg-darkblue flex justify-between"><span class="text-royalpurple">Photos</span><span>28%</span></div>
+                <div class="p-2 rounded-xl bg-darkblue flex justify-between"><span class="text-emerald">Docs</span><span>22%</span></div>
+                <div class="p-2 rounded-xl bg-darkblue flex justify-between"><span class="text-neonblue">Audio</span><span>13%</span></div>
+              </div>
+            </div>
+
+            <!-- Monthly Upload / Download Activity Bar Chart -->
+            <div class="lg:col-span-7 glass-panel rounded-3xl p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-heading font-bold text-base">Monthly Transfer Velocity (GB)</h3>
+                <div class="flex gap-4 text-xs font-mono">
+                  <span class="text-cyan">■ Uploads</span>
+                  <span class="text-royalpurple">■ Downloads</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-6 gap-3 items-end h-48 pt-6 px-2 border-b border-white/10">
+                ${[
+                  { m: 'Jul', u: 45, d: 60 },
+                  { m: 'Aug', u: 58, d: 72 },
+                  { m: 'Sep', u: 76, d: 64 },
+                  { m: 'Oct', u: 62, d: 85 },
+                  { m: 'Nov', u: 88, d: 79 },
+                  { m: 'Dec', u: 94, d: 82 }
+                ].map(bar => `
+                  <div class="flex flex-col items-center gap-2 h-full justify-end">
+                    <div class="w-full flex items-end justify-center gap-1.5 h-36">
+                      <div class="w-3 sm:w-4 rounded-t-md bg-cyan transition-all" style="height: ${bar.u}%"></div>
+                      <div class="w-3 sm:w-4 rounded-t-md bg-royalpurple transition-all" style="height: ${bar.d}%"></div>
+                    </div>
+                    <span class="font-mono text-[11px] text-secgrey">${bar.m}</span>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                <div class="p-3.5 rounded-2xl bg-darkblue border border-white/10">
+                  <div class="text-xs text-secgrey">VIIT College Storage Pool</div>
+                  <div class="font-mono text-sm font-bold text-cyan mt-1">312 GB / 1,000 GB (Isolated)</div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-darkblue border border-white/10">
+                  <div class="text-xs text-secgrey">Apex Metro Hospital Pool</div>
+                  <div class="font-mono text-sm font-bold text-emerald mt-1">640 GB / 2,000 GB (Isolated)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // 11. SETTINGS, PROFILE & AWS ARCHITECTURE BLUEPRINT
+      buildSettingsProfileHTML() {
+        return `
+          <div class="space-y-6">
+            <div>
+              <h1 class="font-heading text-2xl font-bold">Account Profile, Preferences &amp; Cloud Blueprint</h1>
+              <p class="text-xs text-secgrey mt-1">Manage your personal identity, accessibility motion controls, and view the AWS integration blueprint.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+              <!-- Personal Profile Editor -->
+              <div class="lg:col-span-6 glass-panel rounded-3xl p-6 space-y-4">
+                <h3 class="font-heading text-lg font-bold">Personal Profile</h3>
+                <form onsubmit="app.saveProfile(event)" class="space-y-3.5">
+                  <div>
+                    <label class="block text-xs text-secgrey mb-1">Display Name</label>
+                    <input id="profDisplayName" type="text" value="${this.state.user.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-secgrey mb-1">Full Name</label>
+                    <input id="profFullName" type="text" value="${this.state.user.fullName}" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                  </div>
+                  <div>
+                    <label class="block text-xs text-secgrey mb-1">Bio / Department Role</label>
+                    <input id="profBio" type="text" value="${this.state.user.bio}" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                  </div>
+                  <button type="submit" class="btn-primary-cyber px-5 py-2.5 rounded-xl text-xs cursor-pointer">Save Profile Changes</button>
+                </form>
+
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-semibold">Reduced Motion Accessibility</div>
+                    <div class="text-xs text-secgrey">Disable floating 3D animations and particle movement</div>
+                  </div>
+                  <button onclick="app.toggleReducedMotion()" class="px-4 py-2 rounded-xl border text-xs font-mono cursor-pointer ${this.state.reducedMotion ? 'bg-emerald/20 border-emerald text-emerald' : 'bg-darkblue border-white/20 text-secgrey'}">
+                    ${this.state.reducedMotion ? 'ON' : 'OFF'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Future AWS Backend Architecture Blueprint -->
+              <div class="lg:col-span-6 glass-panel neon-border-gradient rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-heading text-lg font-bold">AWS Production Architecture Blueprint</h3>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan/15 text-cyan">API READY</span>
+                </div>
+                <p class="text-xs text-secgrey leading-relaxed">
+                  Currently running in <strong>Frontend Demo Simulation Mode</strong>. Below is the target AWS microservice mapping prepared in <code>SamstackApiService</code>:
+                </p>
+                <div class="space-y-2.5 text-xs font-mono">
+                  <div class="p-3 rounded-xl bg-darkblue border border-white/10">
+                    <span class="text-cyan">Identity &amp; Auth:</span> Amazon Cognito + JWT Claims
+                  </div>
+                  <div class="p-3 rounded-xl bg-darkblue border border-white/10">
+                    <span class="text-neonblue">File Storage:</span> Private Amazon S3 + Short-Lived Presigned URLs
+                  </div>
+                  <div class="p-3 rounded-xl bg-darkblue border border-white/10">
+                    <span class="text-royalpurple">Metadata &amp; RBAC:</span> Amazon DynamoDB + API Gateway + Lambda
+                  </div>
+                  <div class="p-3 rounded-xl bg-darkblue border border-white/10">
+                    <span class="text-emerald">Security &amp; Audit:</span> AWS KMS, IAM Least-Privilege, CloudTrail &amp; Malware Scanning
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      saveProfile(e) {
+        e.preventDefault();
+        this.state.user.name = document.getElementById('profDisplayName').value.trim() || 'Sam';
+        this.state.user.fullName = document.getElementById('profFullName').value.trim();
+        this.state.user.bio = document.getElementById('profBio').value.trim();
+        document.getElementById('headerUserName').textContent = this.state.user.name;
+        this.showToast('Profile preferences saved locally.', 'success');
+      },
+
+      toggleReducedMotion() {
+        this.state.reducedMotion = !this.state.reducedMotion;
+        document.body.classList.toggle('reduced-motion', this.state.reducedMotion);
+        try {
+          localStorage.setItem('samstack_reduced_motion', String(this.state.reducedMotion));
+        } catch (e) {}
+        this.renderDashboardTab();
+        this.showToast(`Reduced motion: ${this.state.reducedMotion ? 'Enabled' : 'Disabled'}`, 'info');
+      },
+
+      // 12. HELP & SUPPORT TAB
+      buildHelpHTML() {
+        return `
+          <div class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+            <h1 class="font-heading text-2xl font-bold">SAMSTACK Help &amp; Documentation</h1>
+            <div class="grid md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-darkblue border border-white/10 space-y-1.5">
+                <div class="font-bold text-cyan text-sm">How is my Personal Cloud isolated?</div>
+                <p class="text-secgrey leading-relaxed">Your Personal Cloud files live in a separate storage partition tied strictly to your user ID—never accessible to organization admins or teachers.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-darkblue border border-white/10 space-y-1.5">
+                <div class="font-bold text-royalpurple text-sm">How do I test Teacher vs. Student workflows?</div>
+                <p class="text-secgrey leading-relaxed">Use the Active Role selector at the top of the left sidebar to switch between Teacher and Student roles instantaneously.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      // =====================================================================
+      // INTERACTIVE MODALS (UPLOAD, FILE PREVIEW, SHARE, ASSIGNMENTS, ORG)
+      // =====================================================================
+      openModal(innerHTML) {
+        document.getElementById('modalContent').innerHTML = innerHTML;
+        document.getElementById('modalBackdrop').classList.remove('hidden');
+      },
+
+      closeModal() {
+        this.stopAudio();
+        document.getElementById('modalBackdrop').classList.add('hidden');
+      },
+
+      // UPLOAD MODAL WITH DRAG-AND-DROP & SIMULATED PROGRESS
+      openUploadModal() {
+        this.openModal(`
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading text-xl font-bold">Upload to Personal Cloud</h3>
+              <button onclick="app.closeModal()" class="text-secgrey hover:text-white text-lg cursor-pointer">✕</button>
+            </div>
+            <div id="dropZone" onclick="document.getElementById('demoFileInput').click()" class="border-2 border-dashed border-cyan/40 hover:border-cyan rounded-2xl p-8 text-center bg-darkblue/70 cursor-pointer transition space-y-2">
+              <div class="text-3xl">☁️⬆️</div>
+              <div class="text-sm font-semibold">Click to select files or drag &amp; drop here</div>
+              <div class="font-mono text-[11px] text-secgrey">Supports Photos, Videos, MP3, PDF, DOCX, XLSX, ZIP (Demo Simulation)</div>
+              <input type="file" id="demoFileInput" multiple class="hidden" onchange="app.handleFilesSelected(this.files)">
+            </div>
+            <div id="uploadQueueList" class="space-y-2.5 max-h-48 overflow-y-auto"></div>
+            <div class="flex justify-between items-center pt-2 border-t border-white/10">
+              <button onclick="app.simulateSampleUpload()" class="text-xs text-cyan hover:underline cursor-pointer">+ Simulate Sample File Upload</button>
+              <button onclick="app.closeModal()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">Done</button>
+            </div>
+          </div>
+        `);
+
+        const dz = document.getElementById('dropZone');
+        dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('bg-cyan/10'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('bg-cyan/10'));
+        dz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dz.classList.remove('bg-cyan/10');
+          if (e.dataTransfer.files.length) this.handleFilesSelected(e.dataTransfer.files);
+        });
+      },
+
+      simulateSampleUpload() {
+        const fakeFile = [{ name: `Cloud_Node_Snapshot_${Math.floor(Math.random()*900+100)}.pdf`, size: 3200000 }];
+        this.handleFilesSelected(fakeFile);
+      },
+
+      handleFilesSelected(fileList) {
+        const queue = document.getElementById('uploadQueueList');
+        Array.from(fileList).forEach((file, idx) => {
+          const ext = (file.name.split('.').pop() || 'FILE').toUpperCase();
+          const type = ['PNG', 'JPG', 'JPEG', 'WEBP'].includes(ext) ? 'photo'
+                     : ['MP4', 'WEBM', 'MOV'].includes(ext) ? 'video'
+                     : ['MP3', 'WAV', 'OGG'].includes(ext) ? 'audio'
+                     : 'document';
+          const sizeMB = Math.max(0.2, +(file.size / (1024 * 1024)).toFixed(1));
+          const itemId = `up-${Date.now()}-${idx}`;
+
+          queue.insertAdjacentHTML('beforeend', `
+            <div class="p-3 rounded-xl bg-midnight border border-white/10 space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium truncate max-w-[70%]">${file.name}</span>
+                <span id="${itemId}-status" class="font-mono text-cyan">0%</span>
+              </div>
+              <div class="h-1.5 w-full bg-secnavy rounded-full overflow-hidden">
+                <div id="${itemId}-bar" class="h-full bg-gradient-to-r from-cyan to-emerald transition-all duration-150" style="width: 5%"></div>
+              </div>
+            </div>
+          `);
+
+          let progress = 10;
+          const timer = setInterval(() => {
+            progress += 30;
+            const bar = document.getElementById(`${itemId}-bar`);
+            const st = document.getElementById(`${itemId}-status`);
+            if (bar) bar.style.width = `${Math.min(100, progress)}%`;
+            if (st) st.textContent = progress >= 100 ? '✓ Synced (Demo)' : `${progress}%`;
+
+            if (progress >= 100) {
+              clearInterval(timer);
+              this.state.personalFiles.unshift({
+                id: `f-${Date.now()}-${idx}`,
+                name: file.name,
+                type,
+                ext,
+                sizeMB,
+                folderId: 'root',
+                date: '2026-12-06',
+                sharedWith: [],
+                gradient: 'from-cyan via-neonblue to-royalpurple',
+                contentSummary: `Uploaded to isolated Personal Cloud vault (${ext}, ${sizeMB} MB).`
+              });
+              this.state.activityLog.unshift({
+                action: 'Uploaded file to Personal Cloud',
+                target: file.name,
+                time: 'Just now',
+                scope: 'Personal Vault'
+              });
+              if (['overview', 'my-files', 'photos', 'videos', 'music', 'documents'].includes(this.state.activeTab)) {
+                this.renderDashboardTab();
+              }
+            }
+          }, 180);
+        });
+      },
+
+      // FILE PREVIEW MODAL (PHOTO LIGHTBOX, VIDEO PLAYER, MP3 AUDIO, PDF VIEWER)
+      openFilePreview(fileId) {
+        const f = this.state.personalFiles.find(x => x.id === fileId);
+        if (!f) return;
+
+        let mediaHTML = '';
+        if (f.type === 'photo') {
+          mediaHTML = `
+            <div class="h-64 sm:h-72 rounded-2xl bg-gradient-to-br ${f.gradient || 'from-cyan via-neonblue to-royalpurple'} flex flex-col items-center justify-center p-6 text-midnight shadow-inner">
+              <div class="text-5xl mb-2">🖼️</div>
+              <div class="font-heading font-bold text-lg bg-midnight/85 text-mainwhite px-4 py-1.5 rounded-xl">${f.name}</div>
+              <div class="font-mono text-xs bg-midnight/75 text-cyan px-3 py-1 rounded-lg mt-2">Full-Screen Lightbox Preview</div>
+            </div>
+          `;
+        } else if (f.type === 'video') {
+          mediaHTML = `
+            <div class="rounded-2xl overflow-hidden bg-black border border-white/15">
+              <video controls class="w-full max-h-64 bg-midnight" poster="">
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+          `;
+        } else if (f.type === 'audio') {
+          mediaHTML = `
+            <div class="p-6 rounded-2xl bg-gradient-to-r from-secnavy to-darkblue border border-royalpurple/40 flex flex-col items-center gap-4">
+              <div class="text-4xl">🎵</div>
+              <div class="font-mono text-xs text-cyan">Duration: ${f.duration || '03:30'} • 320 kbps Stereo</div>
+              <button onclick="app.togglePlayAudio(${f.freq || 240})" id="modalAudioBtn" class="btn-primary-cyber px-6 py-2.5 rounded-xl text-xs cursor-pointer">
+                ▶️ Play / Test Audio Output
+              </button>
+            </div>
+          `;
+        } else {
+          mediaHTML = `
+            <div class="p-6 rounded-2xl bg-darkblue border border-white/15 space-y-3">
+              <div class="flex items-center gap-2 text-cyan font-mono text-xs">
+                <span>📄 DOCUMENT PREVIEW</span> • <span>${f.ext}</span>
+              </div>
+              <p class="text-sm text-mainwhite leading-relaxed">${f.contentSummary}</p>
+              <div class="p-3 rounded-xl bg-midnight font-mono text-[11px] text-secgrey">
+                Checksum (SHA-256 Demo): 8f94e2c1a7b0...samstack_vault_isolated
+              </div>
+            </div>
+          `;
+        }
+
+        this.openModal(`
+          <div class="space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="font-heading text-lg font-bold truncate">${f.name}</h3>
+                <div class="font-mono text-xs text-secgrey">${f.ext} • ${f.sizeMB} MB • Modified ${f.date}</div>
+              </div>
+              <button onclick="app.closeModal()" class="text-secgrey hover:text-white text-lg cursor-pointer">✕</button>
+            </div>
+            ${mediaHTML}
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-white/10">
+              <button onclick="app.openShareModal('${f.id}')" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">🔗 Share Permissions</button>
+              <button onclick="app.showToast('Downloading ${f.name} (Demo)...', 'success')" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">⬇️ Download File</button>
+            </div>
+          </div>
+        `);
+      },
+
+      // WEB AUDIO SYNTHESIZER FOR MUSIC PLAYER
+      togglePlayAudio(freq = 220) {
+        const ap = this.state.audioPlayer;
+        if (ap.isPlaying) {
+          this.stopAudio();
+          return;
+        }
+        try {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          ap.audioCtx = new AudioContext();
+          const osc = ap.audioCtx.createOscillator();
+          const gain = ap.audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ap.audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06, ap.audioCtx.currentTime);
+          osc.connect(gain);
+          gain.connect(ap.audioCtx.destination);
+          osc.start();
+          ap.oscillator = osc;
+          ap.isPlaying = true;
+          const btn = document.getElementById('audioPlayPauseBtn');
+          const mBtn = document.getElementById('modalAudioBtn');
+          if (btn) btn.textContent = '⏸️ Pause';
+          if (mBtn) mBtn.textContent = '⏸️ Stop Audio';
+        } catch (e) {
+          this.showToast('Audio playback simulated.', 'info');
+        }
+      },
+
+      stopAudio() {
+        const ap = this.state.audioPlayer;
+        if (ap.oscillator) {
+          try { ap.oscillator.stop(); } catch (e) {}
+          ap.oscillator = null;
+        }
+        if (ap.audioCtx) {
+          try { ap.audioCtx.close(); } catch (e) {}
+          ap.audioCtx = null;
+        }
+        ap.isPlaying = false;
+        const btn = document.getElementById('audioPlayPauseBtn');
+        const mBtn = document.getElementById('modalAudioBtn');
+        if (btn) btn.textContent = '▶️ Play Track';
+        if (mBtn) mBtn.textContent = '▶️ Play / Test Audio Output';
+      },
+
+      nextTrack() {
+        const tracks = this.state.personalFiles.filter(f => f.type === 'audio');
+        if (!tracks.length) return;
+        this.stopAudio();
+        this.state.audioPlayer.currentTrackIndex = (this.state.audioPlayer.currentTrackIndex + 1) % tracks.length;
+        this.renderDashboardTab();
+      },
+
+      prevTrack() {
+        const tracks = this.state.personalFiles.filter(f => f.type === 'audio');
+        if (!tracks.length) return;
+        this.stopAudio();
+        this.state.audioPlayer.currentTrackIndex = (this.state.audioPlayer.currentTrackIndex - 1 + tracks.length) % tracks.length;
+        this.renderDashboardTab();
+      },
+
+      // PERMISSION-BASED SHARE MODAL
+      openShareModal(fileId) {
+        const f = this.state.personalFiles.find(x => x.id === fileId);
+        if (!f) return;
+        this.openModal(`
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-heading text-lg font-bold">Share "${f.name}"</h3>
+              <button onclick="app.closeModal()" class="text-secgrey hover:text-white cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-secgrey">Files are private by default. Grant explicit recipient access with expiration:</p>
+            <form onsubmit="app.grantFileShare(event, '${f.id}')" class="space-y-3">
+              <input id="shareEmailInput" type="email" required placeholder="recipient@viit.demo" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">
+              <div class="grid grid-cols-2 gap-3">
+                <select id="sharePermSelect" class="px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">
+                  <option value="Read-only">Read-Only Access</option>
+                  <option value="Editor">Editor Access</option>
+                </select>
+                <select id="shareExpSelect" class="px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">
+                  <option value="Expires in 7 days">Expires in 7 days</option>
+                  <option value="Expires in 30 days">Expires in 30 days</option>
+                  <option value="Expires in 24 hours">Expires in 24 hours</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Grant Permission</button>
+            </form>
+            <div class="pt-3 border-t border-white/10 space-y-2">
+              <div class="text-xs font-semibold">Active Grants (${(f.sharedWith || []).length})</div>
+              ${(f.sharedWith || []).length === 0 ? '<div class="text-xs text-secgrey">Private — No external access granted.</div>' : f.sharedWith.map((s, idx) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-darkblue text-xs">
+                  <span class="font-mono">${s}</span>
+                  <button onclick="app.revokeShare('${f.id}', ${idx})" class="text-red-400 hover:underline cursor-pointer">Revoke</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `);
+      },
+
+      grantFileShare(e, fileId) {
+        e.preventDefault();
+        const f = this.state.personalFiles.find(x => x.id === fileId);
+        const email = document.getElementById('shareEmailInput').value.trim();
+        const perm = document.getElementById('sharePermSelect').value;
+        const exp = document.getElementById('shareExpSelect').value;
+        if (f && email) {
+          f.sharedWith = f.sharedWith || [];
+          f.sharedWith.push(`${email} (${perm} • ${exp})`);
+          this.showToast(`Granted ${perm} access to ${email}`, 'success');
+          this.openShareModal(fileId);
+        }
+      },
+
+      revokeShare(fileId, idx) {
+        const f = this.state.personalFiles.find(x => x.id === fileId);
+        if (f && f.sharedWith) {
+          f.sharedWith.splice(idx, 1);
+          this.showToast('Access revoked immediately.', 'info');
+          this.openShareModal(fileId);
+        }
+      },
+
+      openRenameModal(fileId) {
+        const f = this.state.personalFiles.find(x => x.id === fileId);
+        if (!f) return;
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Rename File</h3>
+            <form onsubmit="app.confirmRename(event, '${f.id}')" class="space-y-3">
+              <input id="renameInput" type="text" required value="${f.name}" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="app.closeModal()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">Cancel</button>
+                <button type="submit" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">Save Name</button>
+              </div>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmRename(e, fileId) {
+        e.preventDefault();
+        const f = this.state.personalFiles.find(x => x.id === fileId);
+        const val = document.getElementById('renameInput').value.trim();
+        if (f && val) {
+          f.name = val;
+          this.closeModal();
+          this.renderDashboardTab();
+          this.showToast('File renamed.', 'success');
+        }
+      },
+
+      openCreateFolderModal() {
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Create New Personal Folder</h3>
+            <form onsubmit="app.confirmCreateFolder(event)" class="space-y-3">
+              <input id="newFolderInput" type="text" required placeholder="e.g., Certificates & IDs" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="app.closeModal()" class="btn-glass-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">Cancel</button>
+                <button type="submit" class="btn-primary-cyber px-4 py-2 rounded-xl text-xs cursor-pointer">Create Folder</button>
+              </div>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmCreateFolder(e) {
+        e.preventDefault();
+        const name = document.getElementById('newFolderInput').value.trim();
+        if (name) {
+          this.state.folders.push({ id: `fld-${Date.now()}`, name, parentId: 'root', itemCount: 0 });
+          this.closeModal();
+          this.renderDashboardTab();
+          this.showToast(`Folder "${name}" created.`, 'success');
+        }
+      },
+
+      deleteFile(fileId) {
+        const idx = this.state.personalFiles.findIndex(x => x.id === fileId);
+        if (idx > -1) {
+          const [removed] = this.state.personalFiles.splice(idx, 1);
+          removed.deletedDate = '2026-12-06';
+          this.state.trashedFiles.unshift(removed);
+          this.renderDashboardTab();
+          this.showToast(`Moved "${removed.name}" to Trash.`, 'info');
+        }
+      },
+
+      restoreFile(fileId) {
+        const idx = this.state.trashedFiles.findIndex(x => x.id === fileId);
+        if (idx > -1) {
+          const [restored] = this.state.trashedFiles.splice(idx, 1);
+          restored.date = '2026-12-06';
+          this.state.personalFiles.unshift(restored);
+          this.renderDashboardTab();
+          this.showToast(`Restored "${restored.name}" to Personal Cloud.`, 'success');
+        }
+      },
+
+      purgeFile(fileId) {
+        this.state.trashedFiles = this.state.trashedFiles.filter(x => x.id !== fileId);
+        this.renderDashboardTab();
+        this.showToast('File permanently deleted from demo vault.', 'info');
+      },
+
+      // ORGANIZATION & CLASSROOM MODALS
+      openCreateOrgModal() {
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Create Organization Workspace</h3>
+            <form onsubmit="app.confirmCreateOrg(event)" class="space-y-3">
+              <input id="orgNameInput" type="text" required placeholder="Organization Name (e.g., Horizon Tech Academy)" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <select id="orgTypeInput" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                <option>College / University</option>
+                <option>School</option>
+                <option>Business / Enterprise</option>
+                <option>Hospital / Healthcare</option>
+              </select>
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Provision Isolated Tenant</button>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmCreateOrg(e) {
+        e.preventDefault();
+        const name = document.getElementById('orgNameInput').value.trim();
+        const type = document.getElementById('orgTypeInput').value;
+        if (name) {
+          const id = `org-${Date.now()}`;
+          this.state.organizations.push({
+            id,
+            name,
+            type,
+            departments: ['General Administration', 'Operations'],
+            membersCount: 1,
+            storageUsedGB: 2,
+            storageCapGB: 500,
+            announcements: [{ id: `ann-${Date.now()}`, title: 'Workspace Initialized', author: 'Sam', date: 'Just now', body: 'Welcome to your isolated organization workspace.' }]
+          });
+          this.state.activeOrgId = id;
+          this.closeModal();
+          this.renderDashboardTab();
+          this.showToast(`Created isolated workspace: ${name}`, 'success');
+        }
+      },
+
+      openInviteMemberModal() {
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Invite Organization Member</h3>
+            <form onsubmit="app.confirmInviteMember(event)" class="space-y-3">
+              <input type="email" required placeholder="colleague@institution.edu" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <select class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                <option>Teacher</option>
+                <option>Student</option>
+                <option>Employee</option>
+                <option>Team Manager</option>
+                <option>Viewer</option>
+              </select>
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Send Workspace Invitation</button>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmInviteMember(e) {
+        e.preventDefault();
+        const org = this.state.organizations.find(o => o.id === this.state.activeOrgId);
+        if (org) org.membersCount += 1;
+        this.closeModal();
+        this.renderDashboardTab();
+        this.showToast('Invitation dispatched (Demo).', 'success');
+      },
+
+      openNewResourceModal() {
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Share Study Material to Classroom</h3>
+            <form onsubmit="app.confirmNewResource(event)" class="space-y-3">
+              <input id="resTitleInput" type="text" required placeholder="e.g., Unit 3: Cloud IAM & Security Policies.pdf" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Publish Material</button>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmNewResource(e) {
+        e.preventDefault();
+        const title = document.getElementById('resTitleInput').value.trim();
+        if (title) {
+          this.state.classrooms[0].resources.unshift({
+            id: `res-${Date.now()}`,
+            title,
+            type: 'PDF',
+            size: '2.4 MB',
+            uploaded: '2026-12-06'
+          });
+          this.closeModal();
+          this.renderDashboardTab();
+          this.showToast('Study material published to BCA FY Classroom.', 'success');
+        }
+      },
+
+      // ASSIGNMENT WORKFLOW MODALS (CREATE, SUBMIT, GRADE)
+      openCreateAssignmentModal() {
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Create Classroom Assignment</h3>
+            <form onsubmit="app.confirmCreateAssignment(event)" class="space-y-3">
+              <input id="asgTitleInput" type="text" required placeholder="Assignment Title" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <textarea id="asgInstInput" required rows="3" placeholder="Detailed assignment instructions..." class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite"></textarea>
+              <div class="grid grid-cols-2 gap-3">
+                <input id="asgDueInput" type="date" required value="2026-12-20" class="px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">
+                <input id="asgMarksInput" type="number" required value="50" min="10" max="500" class="px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">
+              </div>
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Publish Assignment &amp; Notify Students</button>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmCreateAssignment(e) {
+        e.preventDefault();
+        const title = document.getElementById('asgTitleInput').value.trim();
+        const instructions = document.getElementById('asgInstInput').value.trim();
+        const dueDate = document.getElementById('asgDueInput').value;
+        const maxMarks = Number(document.getElementById('asgMarksInput').value);
+
+        this.state.assignments.unshift({
+          id: `asg-${Date.now()}`,
+          title,
+          classroom: 'BCA FY Classroom',
+          dueDate,
+          maxMarks,
+          instructions,
+          status: 'Assigned',
+          studentSubmission: null,
+          marks: null,
+          feedback: ''
+        });
+        this.state.notifications.unshift({
+          id: `n-${Date.now()}`,
+          category: 'Assignments',
+          title: `New assignment published: ${title}`,
+          time: 'Just now',
+          read: false
+        });
+        this.updateNotifBadges();
+        this.closeModal();
+        this.renderDashboardTab();
+        this.showToast('Assignment published to BCA FY Classroom!', 'success');
+      },
+
+      openSubmitAssignmentModal(asgId) {
+        const asg = this.state.assignments.find(a => a.id === asgId);
+        if (!asg) return;
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Submit Work: ${asg.title}</h3>
+            <form onsubmit="app.confirmSubmitAssignment(event, '${asg.id}')" class="space-y-3">
+              <label class="block text-xs text-secgrey">Submission File Name (Demo)</label>
+              <input id="subFileInput" type="text" required value="Sam_Assignment_Solution.pdf" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Submit Assignment</button>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmSubmitAssignment(e, asgId) {
+        e.preventDefault();
+        const asg = this.state.assignments.find(a => a.id === asgId);
+        const fileName = document.getElementById('subFileInput').value.trim();
+        if (asg && fileName) {
+          asg.studentSubmission = fileName;
+          asg.status = 'Submitted';
+          this.closeModal();
+          this.renderDashboardTab();
+          this.showToast('Work submitted successfully!', 'success');
+        }
+      },
+
+      openGradeAssignmentModal(asgId) {
+        const asg = this.state.assignments.find(a => a.id === asgId);
+        if (!asg) return;
+        this.openModal(`
+          <div class="space-y-4">
+            <h3 class="font-heading text-lg font-bold">Review &amp; Grade Submission</h3>
+            <div class="text-xs text-secgrey">Submission: <span class="text-cyan font-mono">${asg.studentSubmission || 'Student_Demo_Submission.pdf'}</span></div>
+            <form onsubmit="app.confirmGradeAssignment(event, '${asg.id}')" class="space-y-3">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Marks (Max ${asg.maxMarks})</label>
+                  <input id="gradeMarksInput" type="number" required max="${asg.maxMarks}" min="0" value="${asg.marks ?? Math.round(asg.maxMarks * 0.9)}" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-sm text-mainwhite">
+                </div>
+                <div>
+                  <label class="block text-xs text-secgrey mb-1">Status</label>
+                  <select id="gradeStatusInput" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">
+                    <option value="Reviewed">Reviewed (Graded)</option>
+                    <option value="Returned for Changes">Returned for Changes</option>
+                    <option value="Under Review">Under Review</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-secgrey mb-1">Teacher Feedback</label>
+                <textarea id="gradeFeedbackInput" required rows="2" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-mainwhite">${asg.feedback || 'Well-structured solution and clear explanation.'}</textarea>
+              </div>
+              <button type="submit" class="w-full btn-primary-cyber py-2.5 rounded-xl text-xs cursor-pointer">Save Marks &amp; Notify Student</button>
+            </form>
+          </div>
+        `);
+      },
+
+      confirmGradeAssignment(e, asgId) {
+        e.preventDefault();
+        const asg = this.state.assignments.find(a => a.id === asgId);
+        if (asg) {
+          asg.marks = Number(document.getElementById('gradeMarksInput').value);
+          asg.status = document.getElementById('gradeStatusInput').value;
+          asg.feedback = document.getElementById('gradeFeedbackInput').value.trim();
+          this.closeModal();
+          this.renderDashboardTab();
+          this.showToast(`Assignment updated (${asg.marks}/${asg.maxMarks}).`, 'success');
+        }
+      },
+
+      handleContactSubmit(e) {
+        e.preventDefault();
+        e.target.reset();
+        this.showToast('Thank you! SAMSTACK Enterprise Architecture brief requested (Demo).', 'success');
+      },
+
+      getFileIcon(type) {
+        return { photo: '🖼️', video: '🎬', audio: '🎵', document: '📄' }[type] || '📁';
+      },
+
+      showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const colors = {
+          success: 'border-emerald/50 text-emerald',
+          info: 'border-cyan/50 text-cyan'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto glass-panel rounded-2xl px-4 py-3 text-xs font-medium border ${colors[type] || colors.info} shadow-xl transition-all duration-300`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => app.init());
+  </script>
+</body>
+</html>
